@@ -1,1 +1,1 @@
-dotnet run --configuration Release
+dotnet run --configuration Debug
