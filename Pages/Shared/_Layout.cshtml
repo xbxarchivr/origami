@@ -1,0 +1,54 @@
+@{
+   var randomImage = "";
+   randomImage = $"/logos/{Random.Shared.Next(1,7)}.png";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="/css/main.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/docsearch.css">
+
+    <title>@ViewData["Title"] - Origami</title>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="p-3 text-bg-dark">
+        <div class="container">
+          <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+              <img src='@randomImage' width="100px">
+            </a>
+
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+              <li><a href="/" class="nav-link px-2">Home</a></li>
+              <li><a href="/features" class="nav-link px-2">Features</a></li>
+              <li><a href="/faq" class="nav-link px-2">FAQs</a></li>
+              <li><a href="/about" class="nav-link px-2">About</a></li>
+            </ul>
+
+            <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
+              <input type="search" class="form-control form-control-dark text-bg-dark" placeholder="Search..." aria-label="Search">
+            </form>
+
+            <div class="text-end">
+              <button type="button" class="btn btn-outline-light me-2">Login</button>
+              <button type="button" class="btn btn-warning">Sign-up</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="b-divider"></div>
+      @RenderBody()
+    </main>
+    <script src="/js/color-modes.js"></script>
+  </body>
+</html>
