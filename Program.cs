@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.EntityFrameworkCore;
+using origami.Helpers;
 using Origami.Controllers.Web;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +11,13 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 {
    options.JsonSerializerOptions.PropertyNamingPolicy = null;
 });
+var connectionString = builder.Configuration.GetConnectionString("Default");
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+builder.Services.AddAuthentication(RoblosecurityAuthenticationHandler.SchemeName)
+    .AddScheme<AuthenticationSchemeOptions, RoblosecurityAuthenticationHandler>(
+        RoblosecurityAuthenticationHandler.SchemeName, null);
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 

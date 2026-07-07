@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace origami.Controllers.Game
 {
@@ -7,8 +10,11 @@ namespace origami.Controllers.Game
     public class charController : Controller
     {
         [HttpGet("avatar-fetch")]
-        public async Task<dynamic> characterFetch(long userId = 1)
+        [Authorize()]
+        public async Task<dynamic> characterFetch()
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             // this endpoint returns JSON
             string resolvedAvatarType = "R6";
 

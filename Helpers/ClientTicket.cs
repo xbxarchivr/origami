@@ -1,4 +1,4 @@
-﻿namespace origami.Utils
+﻿namespace origami.Helpers
 {
     public class ClientTicket
     {

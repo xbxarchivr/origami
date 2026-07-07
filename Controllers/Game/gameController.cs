@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using origami.Utils;
+using origami.Helpers;
 
 namespace origami.Controllers.Game
 {
