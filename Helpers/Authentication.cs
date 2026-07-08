@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using origami.Application.Services;
+using origami.Domain.Entities;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 
@@ -12,11 +14,11 @@ namespace origami.Helpers
         public const string SchemeName = "Roblosecurity";
         private const string CookieName = ".ROBLOSECURITY";
 
-        private readonly AppDbContext _db;
+        private readonly IUserService _userService;
 
-        public RoblosecurityAuthenticationHandler(IOptionsMonitor<AuthenticationSchemeOptions> options, ILoggerFactory logger, UrlEncoder encoder, AppDbContext db) : base(options, logger, encoder)
+        public RoblosecurityAuthenticationHandler(IOptionsMonitor<AuthenticationSchemeOptions> options, ILoggerFactory logger, UrlEncoder encoder, IUserService userService) : base(options, logger, encoder)
         {
-            _db = db;
+            _userService = userService;
         }
 
         protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
@@ -25,12 +27,10 @@ namespace origami.Helpers
             if (string.IsNullOrWhiteSpace(token))
                 return AuthenticateResult.NoResult();
 
-            var user = await _db.users
-                .AsNoTracking()
-                .FirstOrDefaultAsync(u => u.ROBLOSECURITY == token);
 
+            var user = await _userService.AuthenticateTokenAsync(token);
             if (user is null)
-                return AuthenticateResult.Fail("robloxinfosec FAILED!!!!!");
+                return AuthenticateResult.Fail("Invalid token");
 
             if (user.IsBanned == 1)
                 return AuthenticateResult.Fail("User is banned"); // to-do make it not fail in the future maybe? we need like banned messages and shit

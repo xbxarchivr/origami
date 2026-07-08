@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
+using origami.Application.Services;
 using origami.Helpers;
-using Origami.Controllers.Web;
+using origami.Infrastructure.Persistence;
+using origami.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 IConfiguration configuration = new ConfigurationBuilder().AddJsonFile("appsettings.json").Build();
@@ -18,7 +20,9 @@ builder.Services.AddAuthentication(RoblosecurityAuthenticationHandler.SchemeName
     .AddScheme<AuthenticationSchemeOptions, RoblosecurityAuthenticationHandler>(
         RoblosecurityAuthenticationHandler.SchemeName, null);
 builder.Services.AddAuthorization();
-
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<ITokenRepository, TokenRepository>();
 var app = builder.Build();
 
 app.UseStaticFiles(new StaticFileOptions

@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using System.IO;
 
-namespace Origami.Controllers.Web
+namespace origami.Controllers.Web
 {
 	[ApiController]
 	[Route("/about/")]
