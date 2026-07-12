@@ -10,7 +10,6 @@ namespace origami.Controllers.Game
     public class charController : Controller
     {
         [HttpGet("avatar-fetch")]
-        [Authorize()]
         public async Task<dynamic> characterFetch()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

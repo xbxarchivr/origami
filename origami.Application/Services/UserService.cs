@@ -1,9 +1,10 @@
-﻿using System;
+﻿using origami.Domain.Entities;
+using origami.Infrastructure.Repositories;
+using System;
 using System.Collections.Generic;
+using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using origami.Domain.Entities;
-using origami.Infrastructure.Repositories;
 
 namespace origami.Application.Services
 {
@@ -57,6 +58,41 @@ namespace origami.Application.Services
             var tokenDb = await _tokens.GetTokenAsync(token);
             if (tokenDb is null) return null;
             return await _users.GetByUserIdAsync(tokenDb.UserId);
+        }
+
+        public async Task<int> GetRobuxFromUserIdAsync(long userId)
+        {
+            var user = await _users.GetByUserIdAsync(userId);
+            if (user is null) return 0;
+            return user.Robux;
+        }
+
+        public async Task<long?> GetUserIdFromUsernameAsync(string username)
+        {
+            var user = await _users.GetByUsernameAsync(username);
+            if (user is null) return null;
+            return user.UserId;
+        }
+
+        public async Task<string> AddJoinTokenAsync(string ROBLOSECURITY, long userId)
+        {
+            var tempToken = RandomNumberGenerator.GetString(AllowedChars, 264);
+            var joinToken = new JoinToken
+            {
+                ROBLOSECURITY = ROBLOSECURITY,
+                UserId = userId,
+                TempToken = tempToken
+            };
+            await _users.AddJoinTokenAsync(joinToken);
+            return tempToken;
+        }
+        public async Task<string> GetRoblosecurityFromJoinTokenAsync(string tempToken)
+        {
+            var joinToken = await _users.GetJoinToken(tempToken);
+            if (joinToken is null) return "";
+            string roblosecurity = joinToken.ROBLOSECURITY;
+            await _users.RemoveJoinTokenAsync(joinToken);
+            return roblosecurity;
         }
     }
 }

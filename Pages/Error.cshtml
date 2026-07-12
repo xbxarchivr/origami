@@ -4,17 +4,19 @@
     ViewData["Title"] = Model.ErrorCode;
 }
 
+<link onerror="Roblox.BundleDetector &amp;&amp; Roblox.BundleDetector.reportBundleError(this)" rel="stylesheet" href="https://static.rbxcdn.com/css/page___97feff3bf65929a8aa670664a4d02673_m.css/fetch">
 
-<div class="container text-center d-flex position-absolute top-50 start-50 translate-middle justify-content-center">
-	<div>
-	    <div>
-	      <h1 class="px-2 text-white">@Model.ErrorCodeDesc</h1>
-	    </div>
-	    <div>
-	      <p class="px-2 text-white">Error code: @Model.ErrorCode</p>
-	    </div>
-	    <div>
-	      <button type="button" class="btn btn-outline-secondary btn-lg">Go Home</button>
-	    </div>
-         </div>
+<div class="request-error-page-content">
+    <div class="default-error-page">
+        <div class="message-container">
+            <h3 class="error-title">@Model.ErrorCodeDesc</h3>
+            <h4 class="error-message">@Model.ErrorCode <span>|</span> There was a problem with your request</h4>
+
+        </div>
+        <img src="https://images.rbxcdn.com/52b5e003c896c50caec4ab1027168cc6.png" class="error-image" alt="Error Image">
+        <div class="action-buttons">
+            <a class="btn-primary-md btn-min-width" title="Go to the Previous Page" onclick="history.back();return false;" href="#">Back</a>
+            <a class="btn-control-md btn-min-width" title="Return Home" href="/">Home</a>
+        </div>
+    </div>
 </div>

@@ -13,5 +13,8 @@ namespace origami.Infrastructure.Repositories
         Task AddUserAsync(User user);
         Task AddTokenAsync(Token token);
         Task<User?> GetByUserIdAsync(long userId);
+        Task AddJoinTokenAsync(JoinToken joinToken);
+        Task RemoveJoinTokenAsync(JoinToken joinToken);
+        Task<JoinToken?> GetJoinToken(string tempToken);
     }
 }

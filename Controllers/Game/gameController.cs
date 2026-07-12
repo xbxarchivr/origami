@@ -1,5 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration.UserSecrets;
+using origami.Application.Services;
 using origami.Helpers;
+using System.Diagnostics.CodeAnalysis;
+using System.Security.Claims;
 
 namespace origami.Controllers.Game
 {
@@ -7,6 +12,13 @@ namespace origami.Controllers.Game
     [ApiController]
     public class gameController : ControllerBase
     {
+        private readonly IUserService _userService;
+
+        public gameController(IUserService userService)
+        {
+            _userService = userService;
+        }
+
         [HttpGet("game/GetCurrentUser.ashx")]
         public IActionResult getCurrentUser()
         {
@@ -19,17 +31,49 @@ namespace origami.Controllers.Game
             return Ok("true");
         }
 
+        [HttpGet("generate-join-ticket")]
+        [Authorize]
+        public async Task<dynamic> joinTicket()
+        {
+            string? cookie = Request.Cookies[".ROBLOSECURITY"];
+            if (cookie == null) return "";
+            var userid = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            string tempToken = await _userService.AddJoinTokenAsync(cookie, userid);
+            return tempToken;
+        }
+
+        [HttpPost("Login/Negotiate.ashx")]
+        public async Task<dynamic> negotiate(string suggest)
+        {
+            string roblosecurity = await _userService.GetRoblosecurityFromJoinTokenAsync(suggest);
+            if (roblosecurity == "") return Forbid("");
+            Response.Cookies.Append(
+                ".ROBLOSECURITY",
+                roblosecurity,
+                new CookieOptions
+                {
+                    Expires = DateTimeOffset.UtcNow.AddYears(1),
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Lax,
+                    Domain = ".09172019.xyz"
+                });
+            return Ok("");
+        }
+
         [HttpGet("Game/PlaceLauncher.ashx")]
         [HttpPost("Game/PlaceLauncher.ashx")]
-        public async Task<dynamic> placeLauncher(long userId = 1)
+        [Authorize]
+        public async Task<dynamic> placeLauncher()
         {
+            long userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var placeLauncher = new
             {
                 jobId = "00000000-0000-0000-0000-000000000000",
                 status = 2,
-                joinScriptUrl = $"https://03212016.xyz/Game/Join.ashx?userId={userId}",
-                authenticationUrl = "https://03212016.xyz/Login/Negotiate.ashx",
-                authenticationTicket = "bogusbinted", // generate random one in future, we dont want roblosecurity here
+                joinScriptUrl = $"https://09172019.xyz/Game/Join.ashx",
+                authenticationUrl = "https://09172019.xyz/Login/Negotiate.ashx",
+                authenticationTicket = "bogusbinted", // generate random one in future, we dont want roblosecurity here -- dont forget !!!!!!!!!!
                 message = "bugusbinted"
             };
 
@@ -38,9 +82,12 @@ namespace origami.Controllers.Game
 
         [HttpGet("Game/Join.ashx")]
         [HttpPost("Game/Join.ashx")]
-        public async Task<dynamic> join(long userId = 1)
+        [Authorize]
+        public async Task<dynamic> join()
         {
-            string clientTicket = ClientTicket.GenerateClientTicket(userId, "meditext", "00000000-0000-0000-0000-000000000000");
+            long userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            string username = User.FindFirstValue(ClaimTypes.Name);
+            string clientTicket = ClientTicket.GenerateClientTicket(userId, username, "00000000-0000-0000-0000-000000000000");
             var join = new
             {
                 ClientPort = 0,
@@ -48,20 +95,20 @@ namespace origami.Controllers.Game
                 ServerPort = 53640,
                 PingUrl = "",
                 PingInterval = 120,
-                UserName = "meditext",
+                UserName = username,
                 SeleniumTestMode = false,
                 UserId = userId,
                 RobloxLocale = "en_us",
                 GameLocale = "en_us",
                 SuperSafeChat = true,
-                CharacterAppearence = $"https://03212016.xyz/v1/avatar-fetch/?placeId=0&userId={userId}",
+                CharacterAppearence = $"https://09172019.xyz/v1/avatar-fetch/?userId={userId}",
                 ClientTicket = clientTicket,
                 NewClientTicket = clientTicket,
                 GameId = "00000000-0000-0000-0000-000000000000",
                 PlaceId = 1818,
                 MeasurementUrl = "",
                 WaitingForCharacterGuid = "be4c6b4b-ca6b-42aa-85a6-30ef66f506c7",
-                BaseUrl = "http://03212016.xyz",
+                BaseUrl = "http://09172019.xyz",
                 ChatStyle = "Classic",
                 VendorId = 0,
                 ScreenShotInfo = "",
@@ -106,7 +153,7 @@ namespace origami.Controllers.Game
             return Ok("");
         }
 
-        [HttpGet("/v1.1/game-start-info/")]
+        [HttpGet("v1.1/game-start-info/")]
         public async Task<dynamic> returnInfo()
         {
             return new
@@ -140,7 +187,7 @@ namespace origami.Controllers.Game
             };
         }
 
-        [HttpGet("/game/players/{id}")]
+        [HttpGet("game/players/{id}")]
         public async Task<dynamic> whitelistChat()
         {
             return new

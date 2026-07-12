@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW 2020 (64-Bit) -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="45mm" height="48mm" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 45 48"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .str1 {stroke:#28415C;stroke-width:2.7555;stroke-miterlimit:22.9256}
+    .str0 {stroke:#28415C;stroke-width:3.0903;stroke-miterlimit:22.9256}
+    .fil0 {fill:none}
+    .fil5 {fill:#28415C}
+    .fil1 {fill:#9AB4D6}
+    .fil3 {fill:#DEE9F7}
+    .fil2 {fill:white}
+    .fil6 {fill:white}
+    .fil4 {fill:url(#id0)}
+   ]]>
+  </style>
+  <linearGradient id="id0" gradientUnits="userSpaceOnUse" x1="27.7432" y1="17.0176" x2="30.7431" y2="34.8096">
+   <stop offset="0" style="stop-opacity:1; stop-color:white"/>
+   <stop offset="0.768627" style="stop-opacity:1; stop-color:#CFE6FF"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#9ECDFF"/>
+  </linearGradient>
+ </defs>
+ <g id="Warstwa_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g id="_1662220267776">
+   <g>
+    <polygon class="fil0 str0" points="23.3206,18.16 23.3578,18.2435 27.952,28.5488 27.9518,28.5488 2.8156,32.1741 13.2387,46.0625 21.8465,43.9452 33.534,41.0703 38.322,29.7032 27.428,16.6407 37.3423,13.0082 25.762,12.3856 "/>
+    <polygon id="1" class="fil1" points="23.3206,18.16 23.3578,18.2435 27.952,28.5488 27.9518,28.5488 2.8156,32.1741 13.2387,46.0625 21.8465,43.9452 33.534,41.0703 38.322,29.7032 27.428,16.6407 37.3423,13.0082 25.762,12.3856 "/>
+   </g>
+   <g id="_1662220270128">
+    <polygon class="fil1" points="27.381,16.5843 23.3206,18.16 23.3578,18.2435 27.952,28.5488 33.534,41.0703 38.322,29.7032 27.428,16.6407 "/>
+    <polygon class="fil2" points="23.3206,18.16 27.381,16.5843 27.428,16.6407 37.3422,13.0082 25.762,12.3856 "/>
+    <polygon class="fil2" points="27.9519,28.5488 2.8156,32.1742 13.2387,46.0625 14.3159,33.105 14.5525,33.4455 21.8465,43.9452 33.534,41.0703 27.952,28.5488 14.3159,33.105 "/>
+    <polygon class="fil1" points="21.8465,43.9452 14.5525,33.4455 14.3159,33.105 13.2387,46.0625 "/>
+    <polygon class="fil3" points="14.3159,33.105 27.952,28.5488 33.534,41.0703 21.8465,43.9452 "/>
+   </g>
+   <g>
+    <path class="fil0 str1" d="M25.4166 1.8281l-11.8606 6.2276 -2.2288 12.7897 4.5052 11.5282 13.0659 5.736 12.082 -7.3757 2.3155 -13.5473 -5.1761 -12.3722 -12.7031 -2.9863zm0.4608 9.9279l-5.4752 3.1288 -0.3912 4.4324 1.9555 4.5627 5.345 2.3466 4.3021 -2.7377 1.434 -5.4753 -2.3466 -5.345 -4.8236 -0.9125z"/>
+    <path id="1" class="fil4" d="M25.4166 1.8281l-11.8606 6.2276 -2.2288 12.7897 4.5052 11.5282 13.0659 5.736 12.082 -7.3757 2.3155 -13.5473 -5.1761 -12.3722 -12.7031 -2.9863zm0.4608 9.9279l-5.4752 3.1288 -0.3912 4.4324 1.9555 4.5627 5.345 2.3466 4.3021 -2.7377 1.434 -5.4753 -2.3466 -5.345 -4.8236 -0.9125z"/>
+   </g>
+   <polygon class="fil5" points="22.5061,20.1123 23.9472,19.5829 23.3206,18.16 26.996,16.1214 28.4903,17.9137 44.9417,11.8692 24.6898,10.7804 21.5956,18.0991 "/>
+   <polygon class="fil6" points="23.3206,18.16 37.3423,13.0082 25.762,12.3856 "/>
+  </g>
+ </g>
+</svg>

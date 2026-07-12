@@ -1,3 +1,6 @@
 ﻿@{
-    Layout = "_Layout";
+    Layout = Context.User.Identity?.IsAuthenticated == true
+        ? "_AuthedLayout"
+        : "_AnonLayout";
 }
+

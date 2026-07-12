@@ -40,5 +40,21 @@ namespace origami.Infrastructure.Repositories
            _db.users
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.UserId == userId);
+
+        public async Task AddJoinTokenAsync(JoinToken joinToken)
+        {
+            _db.joinTokens.Add(joinToken);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task RemoveJoinTokenAsync(JoinToken joinToken)
+        {
+            _db.joinTokens.Remove(joinToken);
+            await _db.SaveChangesAsync();
+        }
+        public Task<JoinToken?> GetJoinToken(string tempToken) =>
+           _db.joinTokens
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.TempToken == tempToken);
     }
 }

@@ -11,5 +11,9 @@ namespace origami.Application.Services
         Task<bool> IsUsernameAvailableAsync(string username);
         Task<string?> LoginAsync(string username, string password);
         Task<User?> AuthenticateTokenAsync(string roblosecurity);
+        Task<int> GetRobuxFromUserIdAsync(long userId);
+        Task<long?> GetUserIdFromUsernameAsync(string username);
+        Task<string> AddJoinTokenAsync(string ROBLOSECURITY, long userId);
+        Task<string> GetRoblosecurityFromJoinTokenAsync(string tempToken);
     }
 }

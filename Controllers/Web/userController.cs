@@ -1,0 +1,170 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using origami.Application.Services;
+using origami.Domain.Entities;
+using System.Globalization;
+using System.Security.Claims;
+using System.Text.Json;
+using System.Web;
+using origami.Models;
+using origami.Helpers;
+
+namespace origami.Controllers.Web
+{
+    [ApiController]
+    [Route("/")]
+    public class userController : Controller
+    {
+        private readonly IUserService _userService;
+
+        public userController(IUserService userService)
+        {
+            _userService = userService;
+        }
+
+
+        [HttpGet("navigation/userdata")]
+        [Authorize]
+        public async Task<dynamic> getUserdata()
+        {
+            var userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            int robux = await _userService.GetRobuxFromUserIdAsync(userId);
+            string formated = FormatNumbers.FormatNumber(robux); // k,m,b etc
+            string formated2 = robux.ToString("N0", CultureInfo.InvariantCulture); // , and shit
+            var userdata = new
+            {
+                FriendUserDataModel = new
+                {
+                    TotalCount = 0,
+                    DiaplayCount = "",
+                    Url = "https://www.09172019.xyz/users/friends"
+                },
+                MessageUserDataModel = new
+                {
+                    TotalCount = 0,
+                    DiaplayCount = "0",
+                    Url = "https://www.09172019.xyz/my/messages/#!/inbox"
+                },
+                CurrencyBalancesDisplay = new
+                {
+                    RobuxTitle = formated,
+                    RobuxText = formated,
+                    HasError = false,
+                    ErrorMessage = (string?)null,
+                    RobuxMessage = $"{formated2} Robux"
+                }
+            };
+
+            return userdata;
+        }
+
+
+        [HttpPost("v2/login")]
+        public async Task<dynamic> loginHandler([FromBody] LoginRequest data)
+        {
+            string? username = data.cvalue;
+            string? password = data.password;
+
+            if (username is null || password is null)
+            {
+                return Forbid();
+            }
+
+            string? roblosecurity = await _userService.LoginAsync(username, password);
+
+            if (roblosecurity is null)
+            {
+                return Forbid();
+            }
+
+            Response.Cookies.Append(
+                ".ROBLOSECURITY",
+                roblosecurity,
+                new CookieOptions
+                {
+                    Expires = DateTimeOffset.UtcNow.AddYears(1),
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Lax,
+                    Domain = ".09172019.xyz"
+                });
+
+            long? userid = await _userService.GetUserIdFromUsernameAsync(username);
+
+            return new
+            {
+                membershipType = 4,
+                username,
+                name = username,
+                isUnder13 = false,
+                countryCode = "US",
+                userId = userid,
+                id = userid,
+                displayName = username,
+                user = new
+                {
+                    id = userid,
+                    name = username,
+                    displayName = username
+                },
+                isBanned = false
+            };
+        }
+
+        [HttpGet("v1/usernames/validate")]
+        public async Task<dynamic> checkUsername(string username)
+        {
+            bool isUsernameAvailable = await _userService.IsUsernameAvailableAsync(username);
+            if (isUsernameAvailable)
+            {
+                return new
+                {
+                    code = 0,
+                    message = "Username is valid"
+                };
+            }
+            else
+            {
+                return new
+                {
+                    code = 1,
+                    message = "Username is taken"
+                };
+            }
+        }
+
+        [HttpPost("v2/signup")]
+        public async Task<dynamic> signupHandler([FromBody] SignupRequest data)
+        {
+            string? username = data.username;
+            string? password = data.password;
+            if (username is null || password is null)
+            {
+                return Forbid();
+            }
+            if (data.birthday != "06 Apr 1988")
+            {
+                return Forbid();
+            }
+            bool registered = await _userService.RegisterAsync(username, password);
+            if (!registered)
+            {
+                return Forbid();
+            }
+            string roblosecurity = await _userService.LoginAsync(username, password);
+
+            Response.Cookies.Append(
+                ".ROBLOSECURITY",
+                roblosecurity,
+                new CookieOptions
+                {
+                    Expires = DateTimeOffset.UtcNow.AddYears(1),
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Lax,
+                    Domain = ".09172019.xyz"
+                });
+            return Ok("");
+        }
+    }
+}
