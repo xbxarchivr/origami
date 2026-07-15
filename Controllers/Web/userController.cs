@@ -1,13 +1,15 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using origami.Application.Services;
 using origami.Domain.Entities;
+using origami.Helpers;
+using origami.Models;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Security.Claims;
 using System.Text.Json;
 using System.Web;
-using origami.Models;
-using origami.Helpers;
 
 namespace origami.Controllers.Web
 {
@@ -166,5 +168,27 @@ namespace origami.Controllers.Web
                 });
             return Ok("");
         }
+
+        [HttpGet("login/RequestAuth.ashx")]
+        [Authorize]
+        public ActionResult<dynamic?> StudioRequestAuth()
+        {
+            string? cookie = Request.Cookies[".ROBLOSECURITY"];
+            return Ok($"https://09172019.xyz/Login/Negotiate.ashx?suggest={cookie}");
+        }
+
+        [HttpGet("Users/{id}")]
+        public async Task<dynamic> getInfoUser(long id)
+        {
+            return new
+            {
+                Id = $"{id}",
+                Username = await _userService.GetUsernameFromUserIdAsync(id),
+                AvatarUri = "",
+                AvatarFinal = false,
+                IsOnline = false
+            };
+        }
+
     }
 }

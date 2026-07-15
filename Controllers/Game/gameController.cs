@@ -20,9 +20,10 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("game/GetCurrentUser.ashx")]
+        [Authorize]
         public IActionResult getCurrentUser()
         {
-            return Ok("null");
+            return Ok(User.FindFirstValue(ClaimTypes.NameIdentifier));
         }
 
         [HttpPost("game/validate-machine")]
@@ -43,10 +44,11 @@ namespace origami.Controllers.Game
         }
 
         [HttpPost("Login/Negotiate.ashx")]
+        [HttpGet("Login/Negotiate.ashx")]
         public async Task<dynamic> negotiate(string suggest)
         {
             string roblosecurity = await _userService.GetRoblosecurityFromJoinTokenAsync(suggest);
-            if (roblosecurity == "") return Forbid("");
+            if (roblosecurity == "") roblosecurity = suggest;
             Response.Cookies.Append(
                 ".ROBLOSECURITY",
                 roblosecurity,
@@ -91,8 +93,8 @@ namespace origami.Controllers.Game
             var join = new
             {
                 ClientPort = 0,
-                MachineAddress = "localhost",
-                ServerPort = 53640,
+                MachineAddress = "57.129.106.133",
+                ServerPort = 3459,
                 PingUrl = "",
                 PingInterval = 120,
                 UserName = username,

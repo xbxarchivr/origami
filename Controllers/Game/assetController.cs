@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using origami.Application.Services;
 using origami.Helpers;
 
 namespace origami.Controllers.Game
@@ -7,11 +8,19 @@ namespace origami.Controllers.Game
     [Route("")]
     public class assetController : Controller
     {
+        private readonly IAssetService _assetService;
+
+        public assetController(IAssetService assetService)
+        {
+            _assetService = assetService;
+        }
         [HttpGet("v1/asset")]
         [HttpGet("asset")]
-        public async Task<dynamic> assetRedirect(long? id)
+        public async Task<dynamic> assetRedirect(long id)
         {
-            return Redirect($"https://assetdelivery.roblox.com/v1/asset?id={id}");
+            string? url = await _assetService.GetAssetFromId(id);
+            if (url is null) return NotFound();
+            return Redirect(url);
         }
 
         [HttpGet("asset-thumbnail/json")]

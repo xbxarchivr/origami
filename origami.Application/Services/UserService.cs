@@ -94,5 +94,12 @@ namespace origami.Application.Services
             await _users.RemoveJoinTokenAsync(joinToken);
             return roblosecurity;
         }
+
+        public async Task<string?> GetUsernameFromUserIdAsync(long userId)
+        {
+            var user = await _users.GetByUserIdAsync(userId);
+            if (user is null) return null;
+            return user.Username;
+        }
     }
 }

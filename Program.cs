@@ -19,8 +19,16 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddAuthentication(RoblosecurityAuthenticationHandler.SchemeName)
     .AddScheme<AuthenticationSchemeOptions, RoblosecurityAuthenticationHandler>(
         RoblosecurityAuthenticationHandler.SchemeName, null);
+builder.Services.AddHttpClient();
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAssetService>(provider =>
+{
+    var env = provider.GetRequiredService<IWebHostEnvironment>();
+    var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();
+    var configuration = provider.GetRequiredService<IConfiguration>();
+    return new AssetService(httpClientFactory, configuration, env.WebRootPath);
+});
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
 var app = builder.Build();

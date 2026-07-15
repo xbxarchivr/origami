@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>true</ImplicitUsings>
+    <UserSecretsId>4d02c8e2-fb90-4c65-8e5d-73a2f7845bc0</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="origami.Application\**" />
