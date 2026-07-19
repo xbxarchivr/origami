@@ -15,7 +15,7 @@ namespace origami.Controllers.Game
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             // this endpoint returns JSON
-            string resolvedAvatarType = "R15";
+            string resolvedAvatarType = "R6";
 
             var bodyColors = new
             {
