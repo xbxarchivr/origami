@@ -28,7 +28,7 @@
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="origami.Application\origami.Application.csproj" />
-    <ProjectReference Include="origami.Infrastructure\origami.Infrastructure.csproj" />
+    <ProjectReference Include="..\origami.Application\origami.Application.csproj" />
+    <ProjectReference Include="..\origami.Infrastructure\origami.Infrastructure.csproj" />
   </ItemGroup>
 </Project>
