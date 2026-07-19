@@ -15,6 +15,9 @@
   <meta http-equiv=X-UA-Compatible content="IE=edge,requiresActiveX=true">
   <meta charset=UTF-8>
   <meta name=viewport content="width=device-width, initial-scale=1">
+    <meta name="user-data" data-userid="@User.FindFirstValue(ClaimTypes.NameIdentifier)" data-name="@User.FindFirstValue(ClaimTypes.Name)" data-isunder13="false" />
+  <meta name="locale-data" data-language-code="en_us" data-language-name="English" data-locale-api-url="https://locale.roblox.com" />
+  <meta name="device-meta" data-device-type="computer" data-is-in-app="false" data-is-desktop="true" data-is-phone="false" data-is-tablet="false" data-is-console="false" data-is-android-app="false" data-is-ios-app="false" data-is-uwp-app="false" data-is-xbox-app="false" data-is-amazon-app="false" data-is-studio="false" data-app-type="unknown" />
   <script>
     var Roblox = Roblox || {};
     Roblox.BundleVerifierConstants = {
@@ -300,7 +303,7 @@
       "economyApi": "https://economy.roblox.com",
       "engagementPayoutsApi": "https://engagementpayouts.roblox.com",
       "followingsApi": "https://followings.roblox.com",
-      "friendsApi": "https://friends.roblox.com",
+      "friendsApi": "https://friends.09172019.xyz",
       "friendsAppSite": "https://friendsite.roblox.com",
       "gamesApi": "https://games.roblox.com",
       "gameInternationalizationApi": "https://gameinternationalization.roblox.com",
@@ -563,7 +566,7 @@
           <li class=cursor-pointer>
             <a class="font-header-2 nav-menu-title text-header" href=https://www.09172019.xyz/develop>Create</a>
           <li class=cursor-pointer>
-            <a class="font-header-2 buy-robux nav-menu-title text-header" href="https://www.09172019.xyz/upgrades/robux?ctx=nav">Robux</a>
+            <a class="font-header-2 buy-robux nav-menu-title text-header" href="https://www.09172019.xyz/upgrades/paper?ctx=nav">Paper</a>
         </ul>
         <div id=navbar-universal-search class="navbar-left rbx-navbar-search col-xs-5 col-sm-6 col-md-3" data-behavior=univeral-search role=search>
           <div class=input-group>
@@ -613,9 +616,9 @@
               <div class=rbx-popover-content data-toggle=popover-robux>
                 <ul class=dropdown-menu role=menu>
                   <li>
-                    <a href=https://www.09172019.xyz/My/Money.aspx#/#Summary_tab id=nav-robux-balance class=rbx-menu-item> Robux</a>
+                    <a href=https://www.09172019.xyz/My/Money.aspx#/#Summary_tab id=nav-robux-balance class=rbx-menu-item> Paper</a>
                   <li>
-                    <a href="https://www.09172019.xyz/upgrades/robux?ctx=navpopover" class=rbx-menu-item>Buy Robux</a>
+                    <a href="https://www.09172019.xyz/upgrades/paper?ctx=navpopover" class=rbx-menu-item>Buy Paper</a>
                 </ul>
               </div>
             <li class="navbar-icon-item navbar-stream">
@@ -637,7 +640,7 @@
           <li class=cursor-pointer>
             <a class="font-header-2 nav-menu-title text-header" href=https://www.09172019.xyz/develop>Create</a>
           <li class=cursor-pointer>
-            <a class="font-header-2 buy-robux nav-menu-title text-header" href="https://www.09172019.xyz/upgrades/robux?ctx=nav">Robux</a>
+            <a class="font-header-2 buy-robux nav-menu-title text-header" href="https://www.09172019.xyz/upgrades/paper?ctx=nav">Paper</a>
         </ul>
       </div>
     </div>
@@ -1385,8 +1388,7 @@
       decline: "No, thanks"
     };
   </script>
-  <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=page src=https://js.rbxcdn.com/3349b767e488de07c28a848ea0b0a74f.js.gzip>
-  </script>
+    @await RenderSectionAsync("Head", required: false)
   <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=StyleGuide src=https://js.rbxcdn.com/396b66f77103dad0bd9eed8530af16d5b34dce7922d69ad39301e794c9b5f3fe.js>
   </script>
   <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=Aliases src=https://js.rbxcdn.com/1dcad2b48702f9c2b256b691be53d46c01438b17de7693b5e66209ca7a3ddad7.js>
@@ -1401,6 +1403,7 @@
   </script>
   <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=pushnotifications src=https://js.rbxcdn.com/e795d08fc25dc32f62c4d5959bef0edb.js.gzip>
   </script>
+  
   <div id=push-notification-registrar-settings data-notificationshost=https://notifications.roblox.com data-reregistrationinterval=0 data-registrationpath=register-chrome data-shoulddeliveryendpointbesentduringregistration=False data-platformtype=ChromeOnDesktop>
   </div>
   <div id=push-notification-registration-ui-settings data-noncontextualpromptallowed=true data-promptonfriendrequestsentenabled=true data-promptonprivatemessagesentenabled=false data-promptintervals=[604800000,1209600000,2419200000] data-notificationsdomain=https://notifications.roblox.com data-userid=21473630>

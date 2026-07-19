@@ -1,1 +1,1 @@
-dotnet run --configuration Release
+cd origami && dotnet run --configuration Release

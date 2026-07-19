@@ -53,7 +53,7 @@ namespace origami.Controllers.Web
                     RobuxText = formated,
                     HasError = false,
                     ErrorMessage = (string?)null,
-                    RobuxMessage = $"{formated2} Robux"
+                    RobuxMessage = $"{formated2} Paper"
                 }
             };
 
@@ -190,5 +190,13 @@ namespace origami.Controllers.Web
             };
         }
 
+        [HttpGet("/v1/users/{id}/friends")]
+        public async Task<dynamic> getFriends(long id)
+        {
+            return new
+            {
+                data = new { }
+            };
+        }
     }
 }

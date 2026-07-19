@@ -1,4 +1,41 @@
 @page "/home"
+@using System.Security.Claims
 @{
     ViewData["Title"] = "Home";
 }
+
+@section Head {
+    <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=page src=https://js.rbxcdn.com/58abe55de7c5f71afe13a749e277273a.js.gzip></script>
+    <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=PeopleList src=https://js.rbxcdn.com/cb6dbde5ecce5e8a3f5d2d3bd6ffc200631c7f8daafe1626d38609ed386847b2.js></script>
+    <script onerror="Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this)" data-monitor="true" data-bundlename="PlacesList" src="https://js.rbxcdn.com/37c3c84b977d262a24eb690b1d55337a90f548490f560a588d83c8816b42093b.js"></script>
+}
+
+<link onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) rel=stylesheet data-bundlename=PeopleList href=https://static.rbxcdn.com/css/9ef63efbf8f39ec513842a382f642083068891aa13de9ac0039aba0a48238d32.css/fetch>
+<link onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) rel=stylesheet href=https://static.rbxcdn.com/css/page___91a92cde8068f8f83e91716d43aef526_m.css/fetch>
+<link onerror="Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this)" rel="stylesheet" data-bundlename="PlacesList" href="https://static.rbxcdn.com/css/3e5a7ee1c6d65f8a37ed7bcb50c65e399df74ac92d177bc94f75679b056a39b2.css/fetch">
+
+<div id=Skyscraper-Abp-Left class="abp abp-container left-abp">
+    <iframe name=Roblox_MyHome_Left_160x600 allowtransparency=true frameborder=0 height=612 scrolling=no data-src="" src="example.png" width=160 data-js-adtype=iframead data-ad-slot=Roblox_MyHome_Left_160x600></iframe>
+</div>
+<div id=HomeContainer class="row home-container">
+    <div class="col-xs-12 home-header">
+        <a href=https://www.09172019.xyz/users/@User.FindFirstValue(ClaimTypes.NameIdentifier)/profile class="avatar avatar-headshot-lg">
+            <img alt=avatar src=https://09172019.xyz/ori_shlogo.png id=home-avatar-thumb class=avatar-card-image>
+        </a>
+        <div class="home-header-content non-bc">
+            <h1>
+                <a href=https://www.09172019.xyz/users/@User.FindFirstValue(ClaimTypes.NameIdentifier)/profile> Hello, @User.FindFirstValue(ClaimTypes.Name)! </a>
+            </h1>
+        </div>
+    </div>
+    <div id=people-list-container people-list-container></div>
+    <div id=places-list-container ng-hide=isPlacesListNotAvailable>
+        <div class="col-xs-12 container-list places-list-placeholder" ng-hide=isPlacesListLoaded>
+            <span class="spinner spinner-default"></span>
+        </div>
+        <div places-list-container></div>
+    </div>
+</div>
+<div id=Skyscraper-Abp-Right class="abp abp-container right-abp">
+    <iframe name=Roblox_MyHome_Right_160x600 allowtransparency=true frameborder=0 height=612 scrolling=no data-src="" src="example.png" width=160 data-js-adtype=iframead data-ad-slot=Roblox_MyHome_Right_160x600></iframe>
+</div>

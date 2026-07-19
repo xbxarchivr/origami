@@ -20,6 +20,18 @@ builder.Services.AddAuthentication(RoblosecurityAuthenticationHandler.SchemeName
     .AddScheme<AuthenticationSchemeOptions, RoblosecurityAuthenticationHandler>(
         RoblosecurityAuthenticationHandler.SchemeName, null);
 builder.Services.AddHttpClient();
+builder.Services.AddCors(p => p.AddPolicy("production", b =>
+{
+    b.SetIsOriginAllowed(origin =>
+    {
+        var uri = new Uri(origin);
+        return uri.Host.EndsWith(".09172019.xyz", StringComparison.OrdinalIgnoreCase)
+               || uri.Host.Equals("09172019.xyz", StringComparison.OrdinalIgnoreCase);
+    })
+        .AllowAnyMethod()
+        .AllowAnyHeader()
+        .AllowCredentials();
+}));
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAssetService>(provider =>
@@ -31,6 +43,7 @@ builder.Services.AddScoped<IAssetService>(provider =>
 });
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
+
 var app = builder.Build();
 
 app.UseStaticFiles(new StaticFileOptions
@@ -38,10 +51,10 @@ app.UseStaticFiles(new StaticFileOptions
     ServeUnknownFileTypes = true,
     DefaultContentType = "application/octet-stream"
 });
+app.UseCors("production");
 app.UseDeveloperExceptionPage();
 app.UseHsts();
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
 app.MapControllers();
 app.MapRazorPages();
-
 app.Run();
