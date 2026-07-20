@@ -74,20 +74,6 @@ namespace origami.Application.Services
             };
         }
 
-        public async Task<int> GetRobuxFromUserIdAsync(long userId)
-        {
-            var user = await _users.GetByUserIdAsync(userId);
-            if (user is null) return 0;
-            return user.Robux;
-        }
-
-        public async Task<long?> GetUserIdFromUsernameAsync(string username)
-        {
-            var user = await _users.GetByUsernameAsync(username);
-            if (user is null) return null;
-            return user.UserId;
-        }
-
         public async Task<string> AddJoinTokenAsync(string ROBLOSECURITY)
         {
             var tempToken = RandomNumberGenerator.GetString(AllowedChars, 264);
@@ -108,11 +94,22 @@ namespace origami.Application.Services
             return roblosecurity;
         }
 
-        public async Task<string?> GetUsernameFromUserIdAsync(long userId)
+        public async Task<UserDto?> GetUserFromUserIdAsync(long userId)
         {
             var user = await _users.GetByUserIdAsync(userId);
             if (user is null) return null;
-            return user.Username;
+            return new UserDto
+            {
+                UserId = user.UserId,
+                Username = user.Username,
+                Description = user.Description,
+                IsAdmin = user.IsAdmin == 1,
+                JoinDate = user.JoinDate,
+                IsBanned = user.IsBanned == 1,
+                InJobId = user.InJobId,
+                Robux = user.Robux,
+                Status = user.Status,
+            };
         }
     }
 }

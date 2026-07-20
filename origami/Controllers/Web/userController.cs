@@ -182,13 +182,15 @@ namespace origami.Controllers.Web
         [HttpGet("Users/{id}")]
         public async Task<dynamic> getInfoUser(long id)
         {
+            var user = await _userService.GetUserFromUserIdAsync(id);
+            if (user is null) { return null; }
             return new
             {
                 Id = $"{id}",
-                Username = await _userService.GetUsernameFromUserIdAsync(id),
+                Username = user.Username,
                 AvatarUri = "",
                 AvatarFinal = false,
-                IsOnline = false
+                IsOnline = user.Status == 1
             };
         }
 
