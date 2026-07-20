@@ -6,8 +6,9 @@ namespace origami.Domain.Entities
     [Table("join_tokens")]
     public class JoinToken
     {
-        public long UserId { get; set; }
         [Key]
+        public long Id { get; set; }
+        
         public string TempToken { get; set; }
         public string ROBLOSECURITY { get; set; }
         

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using origami.Application.Services;
+using origami.Domain.Dto;
 using origami.Domain.Entities;
 using origami.Helpers;
 using origami.Models;
@@ -30,7 +31,8 @@ namespace origami.Controllers.Web
         public async Task<dynamic> getUserdata()
         {
             var userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            int robux = await _userService.GetRobuxFromUserIdAsync(userId);
+            var user = (UserDto)HttpContext.Items["CurrentUser"]!;
+            int robux = user.Robux;
             string formated = FormatNumbers.FormatNumber(robux); // k,m,b etc
             string formated2 = robux.ToString("N0", CultureInfo.InvariantCulture); // , and shit
             var userdata = new
@@ -72,16 +74,16 @@ namespace origami.Controllers.Web
                 return Forbid();
             }
 
-            string? roblosecurity = await _userService.LoginAsync(username, password);
+            Token? token = await _userService.LoginAsync(username, password);
 
-            if (roblosecurity is null)
+            if (token is null)
             {
                 return Forbid();
             }
 
             Response.Cookies.Append(
                 ".ROBLOSECURITY",
-                roblosecurity,
+                token.ROBLOSECURITY,
                 new CookieOptions
                 {
                     Expires = DateTimeOffset.UtcNow.AddYears(1),
@@ -91,7 +93,7 @@ namespace origami.Controllers.Web
                     Domain = ".09172019.xyz"
                 });
 
-            long? userid = await _userService.GetUserIdFromUsernameAsync(username);
+            long userid = token.UserId;
 
             return new
             {
@@ -153,11 +155,11 @@ namespace origami.Controllers.Web
             {
                 return Forbid();
             }
-            string roblosecurity = await _userService.LoginAsync(username, password);
+            Token token = await _userService.LoginAsync(username, password);
 
             Response.Cookies.Append(
                 ".ROBLOSECURITY",
-                roblosecurity,
+                token.ROBLOSECURITY,
                 new CookieOptions
                 {
                     Expires = DateTimeOffset.UtcNow.AddYears(1),

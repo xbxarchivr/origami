@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using origami.Domain.Entities;
+using origami.Domain.Dto;
 
 namespace origami.Application.Services
 {
@@ -9,11 +10,11 @@ namespace origami.Application.Services
     {
         Task<bool> RegisterAsync(string username, string password);
         Task<bool> IsUsernameAvailableAsync(string username);
-        Task<string?> LoginAsync(string username, string password);
-        Task<User?> AuthenticateTokenAsync(string roblosecurity);
+        Task<Token?> LoginAsync(string username, string password);
+        Task<UserDto?> AuthenticateTokenAsync(string roblosecurity);
         Task<int> GetRobuxFromUserIdAsync(long userId);
         Task<long?> GetUserIdFromUsernameAsync(string username);
-        Task<string> AddJoinTokenAsync(string ROBLOSECURITY, long userId);
+        Task<string> AddJoinTokenAsync(string ROBLOSECURITY);
         Task<string> GetRoblosecurityFromJoinTokenAsync(string tempToken);
         Task<string?> GetUsernameFromUserIdAsync(long userId);
     }

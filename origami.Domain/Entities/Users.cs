@@ -10,17 +10,17 @@ namespace origami.Domain.Entities
         public long UserId { get; set; }
         public string Username { get; set; }
         public string Description { get; set; } = "Hi! I'm a newgen";
-        // 1 = true, 0 = false
+        //1 true 0 false
         public int IsAdmin { get; set; }
         public DateTime JoinDate { get; set; }
         public string Password { get; set; }
-        // Male = 0, Female = 1
+        //male=0, female = 1
         public int Gender { get; set; }
-        // 1 = true, 0 = false
+        //1 true 0 false
         public int IsBanned { get; set; }
         public string? InJobId { get; set; }
         public int Robux { get; set; }
-        // 0 = Offline, 1 = Online
+        //0 offline 1 online
         public int Status { get; set; }
     }
 }

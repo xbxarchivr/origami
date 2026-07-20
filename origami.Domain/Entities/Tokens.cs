@@ -6,8 +6,10 @@ namespace origami.Domain.Entities
     [Table("tokens")]
     public class Token
     {
-        public long UserId { get; set; }
         [Key]
+        public long Id { get; set; }
+        public long UserId { get; set; }
+        
         public string ROBLOSECURITY { get; set; }
     }
 }

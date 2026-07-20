@@ -1,4 +1,5 @@
 ﻿using origami.Domain.Entities;
+using origami.Domain.Dto;
 using origami.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
@@ -39,25 +40,38 @@ namespace origami.Application.Services
             return !await _users.UsernameExistsAsync(username);
         }
 
-        public async Task<string?> LoginAsync(string username, string password)
+        public async Task<Token?> LoginAsync(string username, string password)
         {
             var user = await _users.GetByUsernameAsync(username);
             if (user is null) return null;
             if (!BCrypt.Net.BCrypt.Verify(password, user.Password)) return null;
 
             var roblosecurity = RandomNumberGenerator.GetString(AllowedChars, 584);
-            await _users.AddTokenAsync(new Token
+            var token = new Token
             {
                 UserId = user.UserId,
                 ROBLOSECURITY = roblosecurity
-            });
-            return roblosecurity;
+            };
+            await _users.AddTokenAsync(token);
+            return token;
         }
-        public async Task<User?> AuthenticateTokenAsync(string token)
+        public async Task<UserDto?> AuthenticateTokenAsync(string token)
         {
             var tokenDb = await _tokens.GetTokenAsync(token);
             if (tokenDb is null) return null;
-            return await _users.GetByUserIdAsync(tokenDb.UserId);
+            var user = await _users.GetByUserIdAsync(tokenDb.UserId);
+            return new UserDto
+            {
+                UserId = user.UserId,
+                Username = user.Username,
+                Description = user.Description,
+                IsAdmin = user.IsAdmin == 1,
+                JoinDate = user.JoinDate,
+                IsBanned = user.IsBanned == 1,
+                InJobId = user.InJobId,
+                Robux = user.Robux,
+                Status = user.Status,
+            };
         }
 
         public async Task<int> GetRobuxFromUserIdAsync(long userId)
@@ -74,13 +88,12 @@ namespace origami.Application.Services
             return user.UserId;
         }
 
-        public async Task<string> AddJoinTokenAsync(string ROBLOSECURITY, long userId)
+        public async Task<string> AddJoinTokenAsync(string ROBLOSECURITY)
         {
             var tempToken = RandomNumberGenerator.GetString(AllowedChars, 264);
             var joinToken = new JoinToken
             {
                 ROBLOSECURITY = ROBLOSECURITY,
-                UserId = userId,
                 TempToken = tempToken
             };
             await _users.AddJoinTokenAsync(joinToken);

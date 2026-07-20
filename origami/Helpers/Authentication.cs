@@ -32,7 +32,7 @@ namespace origami.Helpers
             if (user is null)
                 return AuthenticateResult.Fail("Invalid token");
 
-            if (user.IsBanned == 1)
+            if (user.IsBanned)
                 return AuthenticateResult.Fail("User is banned"); // to-do make it not fail in the future maybe? we need like banned messages and shit
 
             var claims = new List<Claim>
@@ -41,7 +41,9 @@ namespace origami.Helpers
                 new(ClaimTypes.Name, user.Username),
             };
 
-            if (user.IsAdmin == 1)
+            Context.Items["CurrentUser"] = user;
+
+            if (user.IsAdmin)
                 claims.Add(new Claim(ClaimTypes.Role, "Admin"));
 
             var identity = new ClaimsIdentity(claims, Scheme.Name);

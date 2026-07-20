@@ -38,8 +38,7 @@ namespace origami.Controllers.Game
         {
             string? cookie = Request.Cookies[".ROBLOSECURITY"];
             if (cookie == null) return "";
-            var userid = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            string tempToken = await _userService.AddJoinTokenAsync(cookie, userid);
+            string tempToken = await _userService.AddJoinTokenAsync(cookie);
             return tempToken;
         }
 
