@@ -21,6 +21,22 @@ namespace origami.Application.Services
             _tokens = tokens;
         }
 
+        private UserDto UserDto(User user)
+        {
+            return new UserDto
+            {
+                UserId = user.UserId,
+                Username = user.Username,
+                Description = user.Description,
+                IsAdmin = user.IsAdmin == 1,
+                JoinDate = user.JoinDate,
+                IsBanned = user.IsBanned == 1,
+                InJobId = user.InJobId,
+                Robux = user.Robux,
+                Status = user.Status,
+            };
+        }
+
         public async Task<bool> RegisterAsync(string username, string password)
         {
             if (!await IsUsernameAvailableAsync(username)) return false;
@@ -60,18 +76,8 @@ namespace origami.Application.Services
             var tokenDb = await _tokens.GetTokenAsync(token);
             if (tokenDb is null) return null;
             var user = await _users.GetByUserIdAsync(tokenDb.UserId);
-            return new UserDto
-            {
-                UserId = user.UserId,
-                Username = user.Username,
-                Description = user.Description,
-                IsAdmin = user.IsAdmin == 1,
-                JoinDate = user.JoinDate,
-                IsBanned = user.IsBanned == 1,
-                InJobId = user.InJobId,
-                Robux = user.Robux,
-                Status = user.Status,
-            };
+            if (user is null) return null;
+            return UserDto(user);
         }
 
         public async Task<string> AddJoinTokenAsync(string ROBLOSECURITY)
@@ -98,18 +104,7 @@ namespace origami.Application.Services
         {
             var user = await _users.GetByUserIdAsync(userId);
             if (user is null) return null;
-            return new UserDto
-            {
-                UserId = user.UserId,
-                Username = user.Username,
-                Description = user.Description,
-                IsAdmin = user.IsAdmin == 1,
-                JoinDate = user.JoinDate,
-                IsBanned = user.IsBanned == 1,
-                InJobId = user.InJobId,
-                Robux = user.Robux,
-                Status = user.Status,
-            };
+            return UserDto(user);
         }
     }
 }

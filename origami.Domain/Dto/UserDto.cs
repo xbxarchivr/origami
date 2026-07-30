@@ -8,10 +8,8 @@ namespace origami.Domain.Dto
         public long UserId { get; set; }
         public string Username { get; set; }
         public string Description { get; set; }
-        //1 true 0 false
         public bool IsAdmin { get; set; }
         public DateTime JoinDate { get; set; }
-        //1 true 0 false
         public bool IsBanned { get; set; }
         public string? InJobId { get; set; }
         public int Robux { get; set; }

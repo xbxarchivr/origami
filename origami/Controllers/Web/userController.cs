@@ -64,9 +64,10 @@ namespace origami.Controllers.Web
 
 
         [HttpPost("v2/login")]
+        [HttpPost("v1/login")]
         public async Task<dynamic> loginHandler([FromBody] LoginRequest data)
         {
-            string? username = data.cvalue;
+            string? username = data.cvalue ?? data.username;
             string? password = data.password;
 
             if (username is null || password is null)
@@ -88,7 +89,7 @@ namespace origami.Controllers.Web
                 {
                     Expires = DateTimeOffset.UtcNow.AddYears(1),
                     HttpOnly = true,
-                    Secure = true,
+                    Secure = false,
                     SameSite = SameSiteMode.Lax,
                     Domain = ".09172019.xyz"
                 });
@@ -200,6 +201,27 @@ namespace origami.Controllers.Web
             return new
             {
                 data = new { }
+            };
+        }
+
+        [HttpGet("users/account-info")]
+        [HttpPost("users/account-info")]
+        [Authorize]
+        public async Task<dynamic> AccountInfo()
+        {
+            var user = (UserDto)HttpContext.Items["CurrentUser"]!;
+            return new
+            {
+                UserId = user.UserId,
+                Username = user.Username,
+                HasPasswordSet = true,
+                Email = "origami@origami.ltd",
+                MembershipType = 3,
+                RobuxBalance = user.Robux,
+                AgeBracket = 0,
+                Roles = new string[] { },
+                EmailNotificationEnabled = false,
+                PasswordNotifcationEnabled = false,
             };
         }
     }

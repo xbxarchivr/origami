@@ -959,6 +959,7 @@
     "FFlagLuaAppHomeWidgetLoadingState": "True",
     "FFlagLuaAppHttpsWebViews": "False",
     "FFlagLuaAppMakeAvatarThumbnailTypesEnum": "True",
+    "FFlagLuaAppUseNewNavBar": "True",
     "FFlagLuaAppPolicyRoactConnector": "True",
     "FFlagLuaAppPremiumUpdatePrompt3": "True",
     "FFlagLuaAppPurchaseErrorToastRefactor": "False",
