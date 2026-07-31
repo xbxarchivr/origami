@@ -196,5 +196,68 @@ namespace origami.Controllers.Game
                 ChatFilter = "whitelist"
             };
         }
+
+        [HttpGet("v1/games/sorts")]
+        public IActionResult sortsList() // I HATE CORS I HATE CORS I HATE CORS
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "Json", "sorts.json");
+            string json = System.IO.File.ReadAllText(path);
+
+            return Content(json, "application/json");
+        }
+
+
+        [HttpGet("v1/games/list")]
+        public IActionResult listList() // I HATE CORS I HATE CORS I HATE CORS
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "Json", "list.json");
+            string json = System.IO.File.ReadAllText(path);
+
+            return Content(json, "application/json");
+        }
+
+        [HttpGet("v1/games/icons")]
+        public async Task<dynamic> iconGet(string size, string format, int universeIds)
+        {
+            return new
+            {
+                data = new[]
+                {
+                    new
+                    {
+                        targetId = universeIds,
+                        state = "Completed",
+                        imageUrl = "https://09172019.xyz/ori_shlogo.png",
+                        version = "TN3"
+                    }
+                }
+            };
+        }
+
+        [HttpGet("v1/games/multiget-place-details")]
+        public async Task<dynamic> infoGet(int placeIds)
+        {
+            return new[]
+            {
+                new
+                {
+                    placeId = 1818,
+                    name = "Testing Place",
+                    description = "heya",
+                    sourceName = "Testing Place",
+                    sourceDescription = "heya",
+                    url = "https://www.09172019.xyz/games/1818/Testing-Place",
+                    builder = "icscata",
+                    builderId = 1,
+                    hasVerifiedBadge = true,
+                    isPlayable = true,
+                    reasonProhibited = "None",
+                    universeId = 1818,
+                    universeRootPlaceId = 1818,
+                    price = 0,
+                    imageToken = "T_1818_486f"
+                }
+            };
+        }
     }
 }

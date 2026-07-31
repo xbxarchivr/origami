@@ -15,5 +15,6 @@ namespace origami.Domain.Dto
         public int Robux { get; set; }
         //0 offline 1 online
         public int Status { get; set; }
+        public bool DarkMode { get; set; }
     }
 }

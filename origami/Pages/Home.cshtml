@@ -1,4 +1,5 @@
 @page "/home"
+@model origami.Pages.HomeModel
 @using System.Security.Claims
 @{
     ViewData["Title"] = "Home";
@@ -20,7 +21,7 @@
 <div id=HomeContainer class="row home-container">
     <div class="col-xs-12 home-header">
         <a href=https://www.09172019.xyz/users/@User.FindFirstValue(ClaimTypes.NameIdentifier)/profile class="avatar avatar-headshot-lg">
-            <img alt=avatar src=https://09172019.xyz/ori_shlogo.png id=home-avatar-thumb class=avatar-card-image>
+            <img alt=avatar src=https://09172019.xyz/images/Avatar/avatar-headshot-placeholder.svg id=home-avatar-thumb class=avatar-card-image>
         </a>
         <div class="home-header-content non-bc">
             <h1>

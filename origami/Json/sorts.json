@@ -1,0 +1,182 @@
+{
+  "sorts": [
+    {
+      "token": "T637584353924263996_MyRecent,N,H_c890",
+      "name": "MyRecent",
+      "displayName": "Continue Playing",
+      "gameSetTargetId": null,
+      "timeOptionsAvailable": false,
+      "genreOptionsAvailable": false,
+      "numberOfRows": 1,
+      "numberOfGames": 0,
+      "isDefaultSort": true,
+      "contextUniverseId": null,
+      "contextCountryRegionId": null,
+      "tokenExpiryInSeconds": 3600
+    },
+
+    {
+      "token": "T637584353924263996_MyFavorite,N,H_2850",
+      "name": "MyFavorite",
+      "displayName": "Favorites",
+      "gameSetTargetId": null,
+      "timeOptionsAvailable": false,
+      "genreOptionsAvailable": false,
+      "numberOfRows": 1,
+      "numberOfGames": 0,
+      "isDefaultSort": true,
+      "contextUniverseId": null,
+      "contextCountryRegionId": null,
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_FriendActivity,N,H_a39e",
+      "name": "FriendActivity",
+      "displayName": "Friends Playing",
+      "gameSetTargetId": null,
+      "timeOptionsAvailable": false,
+      "genreOptionsAvailable": false,
+      "numberOfRows": 1,
+      "numberOfGames": 0,
+      "isDefaultSort": true,
+      "contextUniverseId": null,
+      "contextCountryRegionId": null,
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_Popular,N,H_2850",
+      "name": "Popular",
+      "displayName": "Recommended",
+      "gameSetTargetId": null,
+      "timeOptionsAvailable": false,
+      "genreOptionsAvailable": false,
+      "numberOfRows": 1,
+      "numberOfGames": 0,
+      "isDefaultSort": true,
+      "contextUniverseId": null,
+      "contextCountryRegionId": null,
+      "tokenExpiryInSeconds": 3600
+    }
+  ],
+  "timeFilters": [
+    {
+      "token": "T637584353924263996_Now_6802",
+      "name": "Now",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_PastDay_76b5",
+      "name": "PastDay",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_PastWeek_1be2",
+      "name": "PastWeek",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_PastMonth_619e",
+      "name": "PastMonth",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_AllTime_2c4a",
+      "name": "AllTime",
+      "tokenExpiryInSeconds": 3600
+    }
+  ],
+  "genreFilters": [
+    {
+      "token": "T637584353924263996_1_697c",
+      "name": "All",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_19_508a",
+      "name": "Building",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_11_3208",
+      "name": "Horror",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_7_e09c",
+      "name": "Town and City",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_17_bbe8",
+      "name": "Military",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_15_349",
+      "name": "Comedy",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_8_f7af",
+      "name": "Medieval",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_13_8aa9",
+      "name": "Adventure",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_9_bfe",
+      "name": "Sci-Fi",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_12_76f8",
+      "name": "Naval",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_20_8a1d",
+      "name": "FPS",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_21_764c",
+      "name": "RPG",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_14_ff18",
+      "name": "Sports",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_10_ce59",
+      "name": "Fighting",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_16_47b9",
+      "name": "Western",
+      "tokenExpiryInSeconds": 3600
+    }
+  ],
+  "gameFilters": [
+    {
+      "token": "T637584353924263996_Any_8109",
+      "name": "Any",
+      "tokenExpiryInSeconds": 3600
+    },
+    {
+      "token": "T637584353924263996_Classic_8bf5",
+      "name": "Classic",
+      "tokenExpiryInSeconds": 3600
+    }
+  ],
+  "pageContext": {
+    "pageId": "1721f1dd-e94c-45f2-875d-117d22306d09",
+    "isSeeAllPage": null
+  },
+  "gameSortStyle": null
+}
