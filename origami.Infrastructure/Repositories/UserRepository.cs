@@ -1,19 +1,23 @@
-﻿using origami.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Hybrid;
+using origami.Domain.Dto;
+using origami.Domain.Entities;
+using origami.Infrastructure.Persistence;
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
-using origami.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
 
 namespace origami.Infrastructure.Repositories
 {
     public class UserRepository : IUserRepository
     {
         private readonly AppDbContext _db;
-
-        public UserRepository(AppDbContext db)
+        private HybridCache _cache;
+        public UserRepository(AppDbContext db, HybridCache cache)
         {
             _db = db;
+            _cache = cache;
         }
 
         public Task<User?> GetByUsernameAsync(string username) =>
@@ -30,31 +34,9 @@ namespace origami.Infrastructure.Repositories
             await _db.SaveChangesAsync();
         }
 
-        public async Task AddTokenAsync(Token token)
-        {
-            _db.tokens.Add(token);
-            await _db.SaveChangesAsync();
-        }
-
         public Task<User?> GetByUserIdAsync(long userId) =>
            _db.users
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.UserId == userId);
-
-        public async Task AddJoinTokenAsync(JoinToken joinToken)
-        {
-            _db.joinTokens.Add(joinToken);
-            await _db.SaveChangesAsync();
-        }
-
-        public async Task RemoveJoinTokenAsync(JoinToken joinToken)
-        {
-            _db.joinTokens.Remove(joinToken);
-            await _db.SaveChangesAsync();
-        }
-        public Task<JoinToken?> GetJoinToken(string tempToken) =>
-           _db.joinTokens
-                .AsNoTracking()
-                .FirstOrDefaultAsync(u => u.TempToken == tempToken);
     }
 }

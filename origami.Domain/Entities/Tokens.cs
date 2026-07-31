@@ -9,7 +9,6 @@ namespace origami.Domain.Entities
         [Key]
         public long Id { get; set; }
         public long UserId { get; set; }
-        
         public string ROBLOSECURITY { get; set; }
     }
 }

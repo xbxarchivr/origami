@@ -1,5 +1,7 @@
-﻿using origami.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore.ValueGeneration.Internal;
+using Microsoft.Extensions.Caching.Hybrid;
 using origami.Domain.Dto;
+using origami.Domain.Entities;
 using origami.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
@@ -15,7 +17,7 @@ namespace origami.Application.Services
         private readonly ITokenRepository _tokens;
         private const string AllowedChars = "ABCDEF0123456789";
 
-        public UserService(IUserRepository users, ITokenRepository tokens)
+        public UserService(IUserRepository users, ITokenRepository tokens, HybridCache cache)
         {
             _users = users;
             _tokens = tokens;
@@ -69,7 +71,7 @@ namespace origami.Application.Services
                 UserId = user.UserId,
                 ROBLOSECURITY = roblosecurity
             };
-            await _users.AddTokenAsync(token);
+            await _tokens.AddTokenAsync(token);
             return token;
         }
         public async Task<UserDto?> AuthenticateTokenAsync(string token)
@@ -83,21 +85,16 @@ namespace origami.Application.Services
 
         public async Task<string> AddJoinTokenAsync(string ROBLOSECURITY)
         {
-            var tempToken = RandomNumberGenerator.GetString(AllowedChars, 264);
-            var joinToken = new JoinToken
-            {
-                ROBLOSECURITY = ROBLOSECURITY,
-                TempToken = tempToken
-            };
-            await _users.AddJoinTokenAsync(joinToken);
+            var tempToken = RandomNumberGenerator.GetString(AllowedChars, 132);
+            await _tokens.AddJoinTokenAsync(tempToken, ROBLOSECURITY);
             return tempToken;
         }
         public async Task<string> GetRoblosecurityFromJoinTokenAsync(string tempToken)
         {
-            var joinToken = await _users.GetJoinToken(tempToken);
-            if (joinToken is null) return "";
-            string roblosecurity = joinToken.ROBLOSECURITY;
-            await _users.RemoveJoinTokenAsync(joinToken);
+            Token? token = await _tokens.GetJoinToken(tempToken);
+            if (token is null) return "";
+            string roblosecurity = token.ROBLOSECURITY;
+            await _tokens.RemoveJoinTokenAsync(tempToken);
             return roblosecurity;
         }
 

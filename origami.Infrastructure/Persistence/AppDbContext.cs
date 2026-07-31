@@ -12,6 +12,5 @@ namespace origami.Infrastructure.Persistence
 
         public DbSet<User> users => Set<User>();
         public DbSet<Token> tokens => Set<Token>();
-        public DbSet<JoinToken> joinTokens => Set<JoinToken>();
     }
 }

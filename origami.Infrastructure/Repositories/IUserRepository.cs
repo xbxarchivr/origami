@@ -11,10 +11,6 @@ namespace origami.Infrastructure.Repositories
         Task<User?> GetByUsernameAsync(string username);
         Task<bool> UsernameExistsAsync(string username);
         Task AddUserAsync(User user);
-        Task AddTokenAsync(Token token);
         Task<User?> GetByUserIdAsync(long userId);
-        Task AddJoinTokenAsync(JoinToken joinToken);
-        Task RemoveJoinTokenAsync(JoinToken joinToken);
-        Task<JoinToken?> GetJoinToken(string tempToken);
     }
 }

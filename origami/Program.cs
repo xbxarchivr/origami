@@ -43,6 +43,7 @@ builder.Services.AddScoped<IAssetService>(provider =>
 });
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
+builder.Services.AddHybridCache();
 
 var app = builder.Build();
 
