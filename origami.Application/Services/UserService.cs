@@ -17,7 +17,7 @@ namespace origami.Application.Services
         private readonly ITokenRepository _tokens;
         private const string AllowedChars = "ABCDEF0123456789";
 
-        public UserService(IUserRepository users, ITokenRepository tokens, HybridCache cache)
+        public UserService(IUserRepository users, ITokenRepository tokens)
         {
             _users = users;
             _tokens = tokens;
