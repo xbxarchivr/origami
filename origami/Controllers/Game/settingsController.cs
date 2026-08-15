@@ -8,7 +8,7 @@ namespace origami.Controllers.Game
     public class SettingsController : ControllerBase
     {
         [HttpGet("application")]
-        public IActionResult getClientFastFlags()
+        public IActionResult GetClientFastFlags()
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Json", "application.json");
             string json = System.IO.File.ReadAllText(path);
