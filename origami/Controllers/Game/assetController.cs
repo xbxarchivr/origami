@@ -6,17 +6,17 @@ namespace origami.Controllers.Game
 {
     [ApiController]
     [Route("")]
-    public class assetController : Controller
+    public class AssetController : Controller
     {
         private readonly IAssetService _assetService;
 
-        public assetController(IAssetService assetService)
+        public AssetController(IAssetService assetService)
         {
             _assetService = assetService;
         }
         [HttpGet("v1/asset")]
         [HttpGet("asset")]
-        public async Task<dynamic> assetRedirect(long id)
+        public async Task<dynamic> AssetRedirect(long id)
         {
             string? url = await _assetService.GetAssetFromId(id);
             if (url is null) return NotFound();
@@ -24,7 +24,7 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("asset-thumbnail/json")]
-        public async Task<dynamic> jsonThumbnail()
+        public async Task<dynamic> JsonThumbnail()
         {
             return new
             {
@@ -35,7 +35,7 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("Thumbs/GameIcon.ashx")]
-        public async Task<dynamic> iconRedirect(long? id)
+        public async Task<dynamic> IconRedirect(long? id)
         {
             return Redirect("https://09172019.xyz/example.png");
         }

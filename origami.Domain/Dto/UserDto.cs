@@ -12,7 +12,7 @@ namespace origami.Domain.Dto
         public DateTime JoinDate { get; set; }
         public bool IsBanned { get; set; }
         public string? InJobId { get; set; }
-        public int Robux { get; set; }
+        public long Robux { get; set; }
         //0 offline 1 online
         public int Status { get; set; }
         public bool DarkMode { get; set; }

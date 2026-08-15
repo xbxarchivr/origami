@@ -16,11 +16,11 @@ namespace origami.Controllers.Web
 {
     [ApiController]
     [Route("/")]
-    public class userController : Controller
+    public class UserController : Controller
     {
         private readonly IUserService _userService;
 
-        public userController(IUserService userService)
+        public UserController(IUserService userService)
         {
             _userService = userService;
         }
@@ -28,11 +28,11 @@ namespace origami.Controllers.Web
 
         [HttpGet("navigation/userdata")]
         [Authorize]
-        public async Task<dynamic> getUserdata()
+        public async Task<dynamic> GetUserdata()
         {
             var userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var user = (UserDto)HttpContext.Items["CurrentUser"]!;
-            int robux = user.Robux;
+            long robux = user.Robux;
             string formated = FormatNumbers.FormatNumber(robux); // k,m,b etc
             string formated2 = robux.ToString("N0", CultureInfo.InvariantCulture); // , and shit
             var userdata = new
@@ -65,7 +65,7 @@ namespace origami.Controllers.Web
 
         [HttpPost("v2/login")]
         [HttpPost("v1/login")]
-        public async Task<dynamic> loginHandler([FromBody] LoginRequest data)
+        public async Task<dynamic> LoginHandler([FromBody] LoginRequest data)
         {
             string? username = data.cvalue ?? data.username;
             string? password = data.password;
@@ -117,7 +117,7 @@ namespace origami.Controllers.Web
         }
 
         [HttpGet("v1/usernames/validate")]
-        public async Task<dynamic> checkUsername(string username)
+        public async Task<dynamic> ValidateUsername(string username)
         {
             bool isUsernameAvailable = await _userService.IsUsernameAvailableAsync(username);
             if (isUsernameAvailable)
@@ -139,7 +139,7 @@ namespace origami.Controllers.Web
         }
 
         [HttpPost("v2/signup")]
-        public async Task<dynamic> signupHandler([FromBody] SignupRequest data)
+        public async Task<dynamic> SignupHandler([FromBody] SignupRequest data)
         {
             string? username = data.username;
             string? password = data.password;
@@ -181,7 +181,7 @@ namespace origami.Controllers.Web
         }
 
         [HttpGet("Users/{id}")]
-        public async Task<dynamic> getInfoUser(long id)
+        public async Task<dynamic> GetInfoUser(long id)
         {
             var user = await _userService.GetUserFromUserIdAsync(id);
             if (user is null) { return null; }
@@ -196,7 +196,7 @@ namespace origami.Controllers.Web
         }
 
         [HttpGet("/v1/users/{id}/friends")]
-        public async Task<dynamic> getFriends(long id)
+        public async Task<dynamic> GetFriendsList(long id)
         {
             return new
             {
@@ -216,7 +216,7 @@ namespace origami.Controllers.Web
                 Username = user.Username,
                 HasPasswordSet = true,
                 Email = "origami@origami.ltd",
-                MembershipType = 3,
+                MembershipType = 3, // to do make this not hardcoded for ios
                 RobuxBalance = user.Robux,
                 AgeBracket = 0,
                 Roles = new string[] { },

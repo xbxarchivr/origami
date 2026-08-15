@@ -4,10 +4,10 @@ namespace origami.Controllers.Game
 {
     [Route("[controller]")]
     [ApiController]
-    public class moderationController : ControllerBase
+    public class ModerationController : ControllerBase
     {
         [HttpPost("v2/filtertext")]
-        public async Task<dynamic> filterText([FromForm] IFormCollection form)
+        public async Task<dynamic> FilterText([FromForm] IFormCollection form)
         {
             string text = form["text"].ToString();
             return new

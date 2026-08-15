@@ -5,7 +5,7 @@ namespace origami.Controllers.Game
 
     [Route("/")]
     [ApiController]
-    public class appController : Controller
+    public class AppController : Controller
     {
         [HttpPost("/device/initialize")]
         [HttpGet("/device/initialize")]

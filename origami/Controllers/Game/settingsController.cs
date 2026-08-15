@@ -5,7 +5,7 @@ namespace origami.Controllers.Game
 {
     [Route("v1/[controller]")]
     [ApiController]
-    public class settingsController : ControllerBase
+    public class SettingsController : ControllerBase
     {
         [HttpGet("application")]
         public IActionResult getClientFastFlags()

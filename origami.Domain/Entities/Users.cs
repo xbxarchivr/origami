@@ -19,7 +19,7 @@ namespace origami.Domain.Entities
         //1 true 0 false
         public int IsBanned { get; set; }
         public string? InJobId { get; set; }
-        public int Robux { get; set; }
+        public long Robux { get; set; }
         //0 offline 1 online
         public int Status { get; set; }
         public int DarkMode { get; set; }

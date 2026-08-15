@@ -10,31 +10,31 @@ namespace origami.Controllers.Game
 {
     [Route("/")]
     [ApiController]
-    public class gameController : ControllerBase
+    public class GameController : ControllerBase
     {
         private readonly IUserService _userService;
 
-        public gameController(IUserService userService)
+        public GameController(IUserService userService)
         {
             _userService = userService;
         }
 
         [HttpGet("game/GetCurrentUser.ashx")]
         [Authorize]
-        public IActionResult getCurrentUser()
+        public IActionResult GetCurrentUser()
         {
             return Ok(User.FindFirstValue(ClaimTypes.NameIdentifier));
         }
 
         [HttpPost("game/validate-machine")]
-        public IActionResult validate()
+        public IActionResult Validate()
         {
             return Ok("true");
         }
 
         [HttpGet("generate-join-ticket")]
         [Authorize]
-        public async Task<dynamic> joinTicket()
+        public async Task<dynamic> JoinTicket()
         {
             string? cookie = Request.Cookies[".ROBLOSECURITY"];
             if (cookie == null) return "";
@@ -44,7 +44,7 @@ namespace origami.Controllers.Game
 
         [HttpPost("Login/Negotiate.ashx")]
         [HttpGet("Login/Negotiate.ashx")]
-        public async Task<dynamic> negotiate(string suggest)
+        public async Task<dynamic> Negotiate(string suggest)
         {
             string roblosecurity = await _userService.GetRoblosecurityFromJoinTokenAsync(suggest);
             if (roblosecurity == "") roblosecurity = suggest;
@@ -65,7 +65,7 @@ namespace origami.Controllers.Game
         [HttpGet("Game/PlaceLauncher.ashx")]
         [HttpPost("Game/PlaceLauncher.ashx")]
         [Authorize]
-        public async Task<dynamic> placeLauncher()
+        public async Task<dynamic> PlaceLauncher()
         {
             long userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var placeLauncher = new
@@ -84,7 +84,7 @@ namespace origami.Controllers.Game
         [HttpGet("Game/Join.ashx")]
         [HttpPost("Game/Join.ashx")]
         [Authorize]
-        public async Task<dynamic> join()
+        public async Task<dynamic> Join()
         {
             long userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             string username = User.FindFirstValue(ClaimTypes.Name);
@@ -143,19 +143,19 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("universes/validate-place-join")]
-        public async Task<dynamic> returnbogus()
+        public async Task<dynamic> ValidateJoin()
         {
             return Ok("true");
         }
 
         [HttpPost("presence/register-game-presence")]
-        public async Task<dynamic> returnbogus2()
+        public async Task<dynamic> RegisterPresence()
         {
             return Ok("");
         }
 
         [HttpGet("v1.1/game-start-info/")]
-        public async Task<dynamic> returnInfo()
+        public async Task<dynamic> ReturnInfo()
         {
             return new
             {
@@ -189,7 +189,7 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("game/players/{id}")]
-        public async Task<dynamic> whitelistChat()
+        public async Task<dynamic> WhitelistChat()
         {
             return new
             {
@@ -198,7 +198,7 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("v1/games/sorts")]
-        public IActionResult sortsList() // I HATE CORS I HATE CORS I HATE CORS
+        public IActionResult SortsList() // I HATE CORS I HATE CORS I HATE CORS
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Json", "sorts.json");
             string json = System.IO.File.ReadAllText(path);
@@ -208,7 +208,7 @@ namespace origami.Controllers.Game
 
 
         [HttpGet("v1/games/list")]
-        public IActionResult listList() // I HATE CORS I HATE CORS I HATE CORS
+        public IActionResult GamesList() // I HATE CORS I HATE CORS I HATE CORS
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Json", "list.json");
             string json = System.IO.File.ReadAllText(path);
@@ -217,7 +217,7 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("v1/games/icons")]
-        public async Task<dynamic> iconGet(string size, string format, int universeIds)
+        public async Task<dynamic> GetIcon(string size, string format, int universeIds)
         {
             return new
             {
@@ -235,7 +235,7 @@ namespace origami.Controllers.Game
         }
 
         [HttpGet("v1/games/multiget-place-details")]
-        public async Task<dynamic> infoGet(int placeIds)
+        public async Task<dynamic> GetPlaceDetails(int placeIds)
         {
             return new[]
             {

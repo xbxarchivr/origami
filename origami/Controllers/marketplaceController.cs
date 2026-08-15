@@ -5,10 +5,10 @@ namespace origami.Controllers
 {
     [Route("[controller]")]
     [ApiController]
-    public class marketplaceController : ControllerBase
+    public class MarketplaceController : ControllerBase
     {
         [HttpGet("productinfo")]
-        public async Task<dynamic> productInfo(int assetId=1)
+        public async Task<dynamic> GetAssetInfo(int assetId=1) // why did i default 1??
         {
             return new
             {
