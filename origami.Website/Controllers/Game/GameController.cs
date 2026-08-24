@@ -57,7 +57,7 @@ namespace origami.Controllers.Game
                     HttpOnly = true,
                     Secure = true,
                     SameSite = SameSiteMode.Lax,
-                    Domain = ".09172019.xyz"
+                    Domain = ".origami.fyi"
                 });
             return Ok("");
         }
@@ -72,8 +72,8 @@ namespace origami.Controllers.Game
             {
                 jobId = "00000000-0000-0000-0000-000000000000",
                 status = 2,
-                joinScriptUrl = $"https://09172019.xyz/Game/Join.ashx",
-                authenticationUrl = "https://09172019.xyz/Login/Negotiate.ashx",
+                joinScriptUrl = $"https://origami.fyi/Game/Join.ashx",
+                authenticationUrl = "https://origami.fyi/Login/Negotiate.ashx",
                 authenticationTicket = "bogusbinted", // generate random one in future, we dont want roblosecurity here -- dont forget !!!!!!!!!!
                 message = "bugusbinted"
             };
@@ -102,14 +102,14 @@ namespace origami.Controllers.Game
                 RobloxLocale = "en_us",
                 GameLocale = "en_us",
                 SuperSafeChat = true,
-                CharacterAppearence = $"https://09172019.xyz/v1/avatar-fetch/?userId={userId}",
+                CharacterAppearence = $"https://origami.fyi/v1/avatar-fetch/?userId={userId}",
                 ClientTicket = clientTicket,
                 NewClientTicket = clientTicket,
                 GameId = "00000000-0000-0000-0000-000000000000",
                 PlaceId = 1818,
                 MeasurementUrl = "",
                 WaitingForCharacterGuid = "be4c6b4b-ca6b-42aa-85a6-30ef66f506c7",
-                BaseUrl = "http://09172019.xyz",
+                BaseUrl = "http://origami.fyi",
                 ChatStyle = "Classic",
                 VendorId = 0,
                 ScreenShotInfo = "",
@@ -227,7 +227,7 @@ namespace origami.Controllers.Game
                     {
                         targetId = universeIds,
                         state = "Completed",
-                        imageUrl = "https://09172019.xyz/ori_shlogo.png",
+                        imageUrl = "https://origami.fyi/ori_shlogo.png",
                         version = "TN3"
                     }
                 }
@@ -246,7 +246,7 @@ namespace origami.Controllers.Game
                     description = "heya",
                     sourceName = "Testing Place",
                     sourceDescription = "heya",
-                    url = "https://www.09172019.xyz/games/1818/Testing-Place",
+                    url = "https://www.origami.fyi/games/1818/Testing-Place",
                     builder = "icscata",
                     builderId = 1,
                     hasVerifiedBadge = true,

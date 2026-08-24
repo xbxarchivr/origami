@@ -56,7 +56,7 @@ namespace origami.Application.Services
                 $"{id}"
             );
             if (!File.Exists(path)) return null;
-            return $"https://09172019.xyz/assets/{id}";
+            return $"https://origami.fyi/assets/{id}";
         }
     }
 }

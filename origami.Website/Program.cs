@@ -25,8 +25,8 @@ builder.Services.AddCors(p => p.AddPolicy("production", b =>
     b.SetIsOriginAllowed(origin =>
     {
         var uri = new Uri(origin);
-        return uri.Host.EndsWith(".09172019.xyz", StringComparison.OrdinalIgnoreCase)
-               || uri.Host.Equals("09172019.xyz", StringComparison.OrdinalIgnoreCase);
+        return uri.Host.EndsWith(".origami.fyi", StringComparison.OrdinalIgnoreCase)
+               || uri.Host.Equals("origami.fyi", StringComparison.OrdinalIgnoreCase);
     })
         .AllowAnyMethod()
         .AllowAnyHeader()

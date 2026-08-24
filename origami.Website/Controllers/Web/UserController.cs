@@ -41,13 +41,13 @@ namespace origami.Controllers.Web
                 {
                     TotalCount = 0,
                     DiaplayCount = "",
-                    Url = "https://www.09172019.xyz/users/friends"
+                    Url = "https://www.origami.fyi/users/friends"
                 },
                 MessageUserDataModel = new
                 {
                     TotalCount = 0,
                     DiaplayCount = "0",
-                    Url = "https://www.09172019.xyz/my/messages/#!/inbox"
+                    Url = "https://www.origami.fyi/my/messages/#!/inbox"
                 },
                 CurrencyBalancesDisplay = new
                 {
@@ -91,7 +91,7 @@ namespace origami.Controllers.Web
                     HttpOnly = true,
                     Secure = false,
                     SameSite = SameSiteMode.Lax,
-                    Domain = ".09172019.xyz"
+                    Domain = ".origami.fyi"
                 });
 
             long userid = token.UserId;
@@ -167,7 +167,7 @@ namespace origami.Controllers.Web
                     HttpOnly = true,
                     Secure = true,
                     SameSite = SameSiteMode.Lax,
-                    Domain = ".09172019.xyz"
+                    Domain = ".origami.fyi"
                 });
             return Ok("");
         }
@@ -177,7 +177,7 @@ namespace origami.Controllers.Web
         public ActionResult<dynamic?> StudioRequestAuth()
         {
             string? cookie = Request.Cookies[".ROBLOSECURITY"];
-            return Ok($"https://09172019.xyz/Login/Negotiate.ashx?suggest={cookie}");
+            return Ok($"https://origami.fyi/Login/Negotiate.ashx?suggest={cookie}");
         }
 
         [HttpGet("Users/{id}")]

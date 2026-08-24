@@ -28,7 +28,7 @@ namespace origami.Controllers.Game
         {
             return new
             {
-                Url = "https://09172019.xyz/example.png",
+                Url = "https://origami.fyi/example.png",
                 Final = true,
                 SubstitutionType = 0
             };
@@ -37,7 +37,7 @@ namespace origami.Controllers.Game
         [HttpGet("Thumbs/GameIcon.ashx")]
         public async Task<dynamic> IconRedirect(long? id)
         {
-            return Redirect("https://09172019.xyz/example.png");
+            return Redirect("https://origami.fyi/example.png");
         }
     }
 }
