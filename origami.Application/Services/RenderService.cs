@@ -1,11 +1,8 @@
-﻿// CANCER ALERT CANCER ALERT
-// please refactor this code as soon as possible this is total shit
-
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using origami.Domain.Entities;
 using origami.Infrastructure.Repositories;
 using Roblox.Grid.Rcc;
-using Roblox.RccServiceArbiter; // this is total trash please we need to like idk make this better
+using Roblox.RccServiceArbiter;
 using System.Collections.Concurrent;
 using System.ServiceModel;
 
@@ -27,7 +24,7 @@ namespace origami.Application.Services
             _scopeFactory = scopeFactory;
             var binding = new BasicHttpBinding{};
 
-            var endpoint = new EndpointAddress("http://localhost:64989/"); // PLEASE PLEASE REFACTOR THIS, THIS IS ONLY TEMPORARY
+            var endpoint = new EndpointAddress("http://localhost:64989/");
             var factory = new ChannelFactory<IArbiter>(binding, endpoint);
 
             _arbiter = factory.CreateChannel();
