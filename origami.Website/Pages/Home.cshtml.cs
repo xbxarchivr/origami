@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using origami.Domain.Dto;
+using System.Security.Claims;
 
 namespace origami.Pages
 {
@@ -13,6 +14,8 @@ namespace origami.Pages
             {
                 return Redirect("/");
             }
+            long userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
             return Page();
         }
     }

@@ -30,6 +30,17 @@ namespace origami.Infrastructure.Repositories
             await _db.SaveChangesAsync();
         }
 
+        public async Task RemoveTokenAsync(string roblosecurity)
+        {
+            var token = await _db.tokens
+                .FirstOrDefaultAsync(u => u.ROBLOSECURITY == roblosecurity);
+            if (token != null)
+            {
+                _db.tokens.Remove(token);
+                await _db.SaveChangesAsync();
+            }
+        }
+
         public async Task AddJoinTokenAsync(string tempToken, string roblosecurity, CancellationToken token)
         {
             await _cache.SetAsync(

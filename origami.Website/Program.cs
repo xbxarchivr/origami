@@ -14,6 +14,7 @@ builder.Services.AddControllers().AddJsonOptions(options =>
    options.JsonSerializerOptions.PropertyNamingPolicy = null;
 });
 var connectionString = builder.Configuration.GetConnectionString("Default");
+builder.Configuration.AddUserSecrets<Program>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 builder.Services.AddAuthentication(RoblosecurityAuthenticationHandler.SchemeName)
@@ -41,8 +42,11 @@ builder.Services.AddScoped<IAssetService>(provider =>
     var configuration = provider.GetRequiredService<IConfiguration>();
     return new AssetService(httpClientFactory, configuration, env.WebRootPath);
 });
+builder.Services.AddScoped<IRenderService, RenderService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
+builder.Services.AddScoped<IS3Storage, S3Storage>();
+builder.Services.AddScoped<IRenderRepository, RenderRepository>();
 builder.Services.AddHybridCache();
 
 var app = builder.Build();

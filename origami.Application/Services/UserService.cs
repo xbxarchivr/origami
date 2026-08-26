@@ -104,5 +104,7 @@ namespace origami.Application.Services
             if (user is null) return null;
             return UserDto(user);
         }
+
+        public async Task RemoveTokenAsync(string ROBLOSECURITY) => await _tokens.RemoveTokenAsync(ROBLOSECURITY);
     }
 }

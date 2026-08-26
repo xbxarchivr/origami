@@ -9,13 +9,24 @@
 
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.3.11" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.9" />
+    <PackageReference Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.3.12" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.11" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.11" />
+    <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\origami.Domain\origami.Domain.csproj" />
     <ProjectReference Include="..\origami.Infrastructure\origami.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Roblox.Grid.Common">
+      <HintPath>..\assemblies\Roblox.Grid.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Roblox.RccServiceArbiter">
+      <HintPath>..\assemblies\Roblox.RccServiceArbiter.exe</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

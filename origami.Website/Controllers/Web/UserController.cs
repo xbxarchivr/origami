@@ -172,6 +172,16 @@ namespace origami.Controllers.Web
             return Ok("");
         }
 
+        [HttpPost("v2/logout")]
+        public async Task Logout()
+        {
+            string? cookie = Request.Cookies[".ROBLOSECURITY"];
+            if (cookie is not null)
+            {
+                await _userService.RemoveTokenAsync(cookie);
+            }
+        }
+
         [HttpGet("login/RequestAuth.ashx")]
         [Authorize]
         public ActionResult<dynamic?> StudioRequestAuth()

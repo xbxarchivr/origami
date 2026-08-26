@@ -15,5 +15,6 @@ namespace origami.Application.Services
         Task<string> AddJoinTokenAsync(string ROBLOSECURITY);
         Task<string> GetRoblosecurityFromJoinTokenAsync(string tempToken);
         Task<UserDto?> GetUserFromUserIdAsync(long userId);
+        Task RemoveTokenAsync(string ROBLOSECURITY);
     }
 }

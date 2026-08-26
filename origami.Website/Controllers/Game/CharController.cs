@@ -10,26 +10,24 @@ namespace origami.Controllers.Game
     public class CharController : Controller
     {
         [HttpGet("avatar-fetch")]
-        public async Task<dynamic> CharacterFetch()
+        public async Task<dynamic> CharacterFetch(long userId = 1)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
             // this endpoint returns JSON
             string resolvedAvatarType = "R6";
 
             var bodyColors = new
             {
-                headColorId = 194,
-                leftArmColorId = 23,
-                leftLegColorId = 194,
-                rightArmColorId = 194,
-                rightLegColorId = 102,
-                torsoColorId = 102
+                HeadColor = 194,
+                LeftArmColor = 23,
+                LeftLegColor = 194,
+                RightArmColor = 194,
+                RightLegColor = 102,
+                TorsoColor = 102
             };
 
             var assetId = new
             {
-                assetId = 138932314,
+                assetId = 48545806,
                 assetTypeId = 8
             };
 

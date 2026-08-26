@@ -1,7 +1,14 @@
 @page "/home"
 @model origami.Pages.HomeModel
 @using System.Security.Claims
+@using origami.Application.Services
+@inject IRenderService _renderService
 @{
+    string url = "https://origami.fyi/images/Avatar/avatar-headshot-placeholder.svg";
+
+    long userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    var render = await _renderService.GetUserRenderOrQueueAsync(userId, "Closeup");
+    if (render is not null) url = render.Url;
     ViewData["Title"] = "Home";
 }
 
@@ -21,7 +28,7 @@
 <div id=HomeContainer class="row home-container">
     <div class="col-xs-12 home-header">
         <a href=https://www.origami.fyi/users/@User.FindFirstValue(ClaimTypes.NameIdentifier)/profile class="avatar avatar-headshot-lg">
-            <img alt=avatar src=https://origami.fyi/images/Avatar/avatar-headshot-placeholder.svg id=home-avatar-thumb class=avatar-card-image>
+            <img alt=avatar src=@url id=home-avatar-thumb class=avatar-card-image>
         </a>
         <div class="home-header-content non-bc">
             <h1>
