@@ -7,7 +7,7 @@
     string url = "https://origami.fyi/images/Avatar/avatar-headshot-placeholder.svg";
 
     long userId = long.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-    var render = await _renderService.GetUserRenderOrQueueAsync(userId, "Closeup");
+    var render = await _renderService.GetUserRenderOrQueueAsync(userId, origami.Application.Services.Models.ThumbnailCommandType.Closeup);
     if (render is not null) url = render.Url;
     ViewData["Title"] = "Home";
 }

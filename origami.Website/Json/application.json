@@ -1,4 +1,4 @@
-﻿{
+{
   "applicationSettings": {
     "AllowVideoPreRoll": "True",
     "AxisAdornmentGrabSize": "12",
@@ -325,10 +325,8 @@
     "DFFlagRemoveRedundantQueryParams": "True",
     "DFFlagRemoveSynchronousWebCallInUpdateCheckUntilRefactor": "True",
     "DFFlagReplicationEnsureConsistentVariantMemory": "False",
-    "DFFlagReplicatorCollectItemCountOnSend": "True",
     "DFFlagReplicatorDoNotSendStatsBeforePlayerArrived": "True",
     "DFFlagReplicatorJDIOnlyUpdateCacheWhenParentIsUpToDate": "True",
-    "DFFlagReplicatorLabelItemTypesProcessed": "True",
     "DFFlagReplicatorNullRakPeerNotPacketError": "True",
     "DFFlagReplicatorOptimizeDescendantOfWorkspace": "True",
     "DFFlagReportAnimationTrackSpam": "True",

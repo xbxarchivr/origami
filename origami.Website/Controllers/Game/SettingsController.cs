@@ -3,11 +3,12 @@ using Newtonsoft.Json;
 
 namespace origami.Controllers.Game
 {
-    [Route("v1/[controller]")]
+    [Route("")]
     [ApiController]
     public class SettingsController : ControllerBase
     {
-        [HttpGet("application")]
+        [HttpGet("v1/[controller]/application")]
+        [HttpGet("v2/[controller]/secured-settings/ThumbnailArbiter")]
         public IActionResult GetClientFastFlags()
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Json", "application.json");
