@@ -21,6 +21,7 @@ builder.Services.AddAuthentication(RoblosecurityAuthenticationHandler.SchemeName
     .AddScheme<AuthenticationSchemeOptions, RoblosecurityAuthenticationHandler>(
         RoblosecurityAuthenticationHandler.SchemeName, null);
 builder.Services.AddHttpClient();
+builder.Services.AddSession();
 builder.Services.AddCors(p => p.AddPolicy("production", b =>
 {
     b.SetIsOriginAllowed(origin =>
@@ -57,9 +58,23 @@ app.UseStaticFiles(new StaticFileOptions
     DefaultContentType = "application/octet-stream"
 });
 app.UseCors("production");
-app.UseDeveloperExceptionPage();
 app.UseHsts();
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.Value is string path &&
+        path.StartsWith("//"))
+    {
+        context.Request.Path = path[1..];
+    }
+
+    await next();
+});
+
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseSession();
 app.MapControllers();
 app.MapRazorPages();
 app.Run();

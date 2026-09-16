@@ -13,16 +13,22 @@ namespace origami.Controllers.Game
         public async Task<dynamic> CharacterFetch(long userId = 1)
         {
             // this endpoint returns JSON
-            string resolvedAvatarType = "R6";
+            string resolvedAvatarType = "R15";
 
             var bodyColors = new
             {
                 HeadColor = 194,
+                headColorId = 194,
                 LeftArmColor = 23,
+                leftArmColorId = 23,
                 LeftLegColor = 194,
+                leftLegColorId = 194,
                 RightArmColor = 194,
+                rightArmColorId = 194,
                 RightLegColor = 102,
-                TorsoColor = 102
+                rightLegColorId = 102,
+                TorsoColor = 102,
+                torsoColorId = 102
             };
 
             var assetId = new
@@ -53,7 +59,14 @@ namespace origami.Controllers.Game
                 bodyType = 0
             };
 
-            var emotes = new List<long>();
+            var emotes = new List<dynamic>();
+            var emote = new
+            {
+                assetId = 4646296016,
+                assetName = "Bunny Hop",
+                position = 1
+            };
+            emotes.Add(emote);
 
             return new
             {

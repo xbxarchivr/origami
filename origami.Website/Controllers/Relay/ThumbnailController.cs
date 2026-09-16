@@ -7,7 +7,7 @@ using System.Buffers.Text;
 using System.Collections.Concurrent;
 using static System.Reflection.Metadata.BlobBuilder;
 
-namespace origami.Website.Controllers
+namespace origami.Controllers
 {
     [ApiController]
     [Route("/v1.0/RCC")]

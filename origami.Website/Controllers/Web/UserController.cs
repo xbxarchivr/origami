@@ -234,5 +234,14 @@ namespace origami.Controllers.Web
                 PasswordNotifcationEnabled = false,
             };
         }
+
+        [HttpGet("v1/locales/user-localization-locus-supported-locales")]
+        public IActionResult GetClientLocales()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "Json", "locale.json");
+            string json = System.IO.File.ReadAllText(path);
+
+            return Content(json, "application/json");
+        }
     }
 }
