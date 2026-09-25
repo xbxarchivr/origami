@@ -5,6 +5,9 @@ project.lock.json
 *.pyc
 nupkg/
 
+rsa.pem
+rsa_pkcs1.pem
+
 # Visual Studio Code
 .vscode
 
