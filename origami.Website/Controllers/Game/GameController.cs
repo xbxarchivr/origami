@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration.UserSecrets;
 using origami.Application.Services;
@@ -258,6 +259,12 @@ namespace origami.Controllers.Game
                     imageToken = "T_1818_486f"
                 }
             };
+        }
+
+        [HttpGet("games/refer")]
+        public dynamic RedirectRefer(long PlaceId)
+        {
+            return Redirect($"https://origami.fyi/games/{PlaceId}");
         }
     }
 }

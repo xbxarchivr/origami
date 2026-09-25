@@ -5,6 +5,8 @@ using origami.Infrastructure.Repositories;
 using System.Collections.Concurrent;
 using System.ServiceModel;
 using System.Text.Json;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Processing;
 
 namespace origami.Application.Services
 {
@@ -20,6 +22,22 @@ namespace origami.Application.Services
         {
             _renders = renders;
             _storage = storage;
+        }
+
+        public MemoryStream DownscaleToHalf(MemoryStream inputMemoryStream)
+        {
+            inputMemoryStream.Position = 0;
+            using (Image image = Image.Load(inputMemoryStream))
+            {
+                int newWidth = image.Width / 2;
+                int newHeight = image.Height / 2;
+                image.Mutate(x => x.Resize(newWidth, newHeight, KnownResamplers.Bicubic)); // i really hope this is what roblox used
+                MemoryStream outputStream = new MemoryStream();
+                image.SaveAsPng(outputStream);
+                outputStream.Position = 0;
+
+                return outputStream;
+            }
         }
         public async Task<Render?> GetUserRenderOrQueueAsync(long userId, ThumbnailCommandType type)
         {
@@ -41,6 +59,7 @@ namespace origami.Application.Services
         {
             var imageBytes = Convert.FromBase64String(base64);
             var ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
+            ms = DownscaleToHalf(ms);
             string location = await _storage.AddFileToBucketAsync(ms);
             var render = new Render {
                 UserId = userId,

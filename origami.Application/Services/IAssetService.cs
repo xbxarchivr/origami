@@ -6,6 +6,6 @@ namespace origami.Application.Services
 {
     public interface IAssetService
     {
-        Task<string?> GetAssetFromId(long id);
+        Task<string?> GetAssetFromId(long id, CancellationToken token = default);
     }
 }

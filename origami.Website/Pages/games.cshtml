@@ -1,0 +1,373 @@
+﻿@page
+@model origami.Website.Pages.GamesModel
+@section Head {
+    <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=page src=https://js.rbxcdn.com/5cbcfb6be9c59d916c587533d7dc9b65.js.gzip></script>
+    <script onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) data-monitor=true data-bundlename=GameLaunch src=https://js.rbxcdn.com/4f232e64e018c8cb7008a056efb03e3c029119fd821af9f7f260921502a51c17.js></script>
+}
+<!-- to do this is the unauthed version -->
+<link onerror=Roblox.BundleDetector&amp;&amp;Roblox.BundleDetector.reportBundleError(this) rel=stylesheet href=https://static.rbxcdn.com/css/page___1d92005d88ff71fdce0e6fbce2a07259_m.css/fetch>
+
+<div id=ResponsiveWrapper class=games-responsive-wrapper data-gamessearchonpage=true data-adsingamesearchresultsenabled=false>
+    <div id=games-page-settings class=hidden data-gamessearchonpage=true data-adsingamesearchresultsenabled=false data-adshidden=false data-inapp=false data-defaultweeklyratings=true data-filtervaluetogameslistsidsuffixmapping=1,11,16,3,23_5,8,23_40,23_41,23_42,23_35,23_36,23_43,23_44,23_45,23_46
+    data-gamespagedefaulttoppaidweekly=true data-isuserloggedin=false data-adrefreshratemilliseconds=3000 data-minimumnumberofgamesforpersonalizedbylikedtoappear=1 data-devicetypeid=2 data-refreshadsingamespageenabled=true data-searchdefaultkeyword=Search
+    data-incomingsearchquery="" data-zeroresults="No Search Results Found" data-pagetitle="Games - Roblox" data-usefakeresults=False data-suggestedcorrection="" data-suggestionkeyword="" data-suggestionreplacedkeyword="" data-isgamesthumbnailasyncenabled=true
+    data-querytype=0 data-isgamesortsloadmoregamesenabled=true></div>
+    <div id=GamesPageLeftColumn class="games-page-left page-no-ads">
+        <div class="games-page-filters loading filter-hidden" id=FiltersAndSort data-defaulttoppaidtoweekly=true data-defaultweeklyratings=true>
+            <div class="rbx-select-group games-selection games-page-filter" id=SortFilter><span class=rbx-selection-label data-bind=label data-value=default data-default=default></span>
+                <select class="border rbx-select" data-toggle=selection data-bind=label data-value=default data-default=default>
+                    <option class=dropdown-option data-hidetimefilter data-value=default><a href=#>Default</a></option>
+                        <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=1 data-gamesettargetid="" data-gamesettypeid=1> <a href=#>Popular</a></option>
+                            <option class=dropdown-option data-hidegenrefilter data-value=11 data-gamesettargetid="" data-gamesettypeid=11> <a href=#>Top Rated</a></option>
+                                <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=16 data-gamesettargetid="" data-gamesettypeid=16> <a href=#>Recommended</a></option>
+                                    <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=3 data-gamesettargetid="" data-gamesettypeid=3> <a href=#>Featured</a></option>
+                                        <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_5 data-gamesettargetid=5 data-gamesettypeid=23> <a href=#>Rthro</a></option>
+                                            <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=8 data-gamesettargetid="" data-gamesettypeid=8> <a href=#>Top Earning</a></option>
+                                                <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_40 data-gamesettargetid=40 data-gamesettypeid=23> <a href=#>Players Love</a></option>
+                                                    <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_41 data-gamesettargetid=41 data-gamesettypeid=23> <a href=#>Most Engaging</a></option>
+                                                        <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_42 data-gamesettargetid=42 data-gamesettypeid=23> <a href=#>Roleplay</a></option>
+                                                            <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_35 data-gamesettargetid=35 data-gamesettypeid=23> <a href=#>Adventure</a></option>
+                                                                <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_36 data-gamesettargetid=36 data-gamesettypeid=23> <a href=#>Fighting</a></option>
+                                                                    <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_43 data-gamesettargetid=43 data-gamesettypeid=23> <a href=#>Obby</a></option>
+                                                                        <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_44 data-gamesettargetid=44 data-gamesettypeid=23> <a href=#>Tycoon</a></option>
+                                                                            <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_45 data-gamesettargetid=45 data-gamesettypeid=23> <a href=#>Simulator</a></option>
+                                                                                <option class=dropdown-option data-hidetimefilter data-hidegenrefilter data-value=23_46 data-gamesettargetid=46 data-gamesettypeid=23></option>
+                                                                                    <a href=#>Up-and-Coming</a> </select> <span class=icon-down-16x16></span></div>
+            <div class="rbx-select-group games-selection games-page-filter" id=TimeFilter><span class=rbx-selection-label data-bind=label data-value=0 data-default=0></span>
+                <select class="border rbx-select" data-toggle=selection data-bind=label data-value=0 data-default=0>
+                    <option class="dropdown-option hidden" data-value=0><a href=#>Now</a></option>
+                        <option class=dropdown-option data-value=1><a href=#>Past Day</a></option>
+                            <option class=dropdown-option data-value=2><a href=#>Past Week</a></option>
+                                <option class=dropdown-option data-value=4><a href=#>All Time</a></option></select> <span class=icon-down-16x16></span></div>
+        </div>
+        <div id=GamesPageSearch class=hidden data-keyword=""><a name=CancelSearch class=cancel-search>Cancel</a>
+            <input data-default="" id=searchbox class=translate type=text name=search>
+            <div class=SearchIconButton title=Search></div>
+        </div>
+        <div id=GamesListsContainer class=games-page-lists-container>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-0" id=GamesListContainer1 data-sortfilter=1 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid="" data-sortposition=1 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Popular</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-1" id=GamesListContainer11 data-sortfilter=11 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid="" data-sortposition=2 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Top Rated</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-2" id=GamesListContainer16 data-sortfilter=16 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid="" data-sortposition=3 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Recommended</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-3" id=GamesListContainer3 data-sortfilter=3 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid="" data-sortposition=4 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Featured</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-4" id=GamesListContainer23_5 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=5 data-sortposition=5 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Rthro</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-5" id=GamesListContainer8 data-sortfilter=8 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid="" data-sortposition=6 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Top Earning</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-6" id=GamesListContainer23_40 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=40 data-sortposition=7 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Players Love</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-7" id=GamesListContainer23_41 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=41 data-sortposition=8 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Most Engaging</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-8" id=GamesListContainer23_42 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=42 data-sortposition=9 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Roleplay</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-9" id=GamesListContainer23_35 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=35 data-sortposition=10 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Adventure</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-10" id=GamesListContainer23_36 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=36 data-sortposition=11 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Fighting</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-11" id=GamesListContainer23_43 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=43 data-sortposition=12 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Obby</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-12" id=GamesListContainer23_44 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=44 data-sortposition=13 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Tycoon</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-13" id=GamesListContainer23_45 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=45 data-sortposition=14 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Simulator</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 horizontal-scroller-container games-list-container hidden container-14" id=GamesListContainer23_46 data-sortfilter=23 data-gamefilter=1 data-regionfilter="" data-minbclevel=0 data-numberofrows=1 data-personalized-universe-id=0 data-forcejpegthumbnail=""
+            data-gamesettargetid=46 data-sortposition=15 data-pageid=93b68b56-9483-42ea-8bfb-37346898b61b>
+                <div class="container-header games-filter-changer">
+                    <h3>Up-and-Coming</h3><span class="show-in-multiview-mode-only see-all-button games-filter-changer btn-fixed-width btn-secondary-xs btn-more see-all-link-icon"> See All </span></div>
+                <div class="horizontal-scroller games-list">
+                    <div class="horizontal-scroll-window show-in-multiview-mode-only">
+                        <div class=horizontally-scrollable>
+                            <ul class="hlist games game-cards"></ul>
+                        </div>
+                        <div class="scroller prev disabled">
+                            <div class=arrow><span class=icon-games-carousel-left></span></div>
+                        </div>
+                        <div class="scroller next">
+                            <div class=arrow><span class=icon-games-carousel-right></span></div>
+                        </div>
+                    </div>
+                    <ul class="hlist games game-cards game-cards-grid">
+                        <div class=abp-spacer></div>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-gray-4 games-list-container hidden search-results-container" id=SearchResultsContainer>
+                <div class=container-header><span class=text>Showing results for <span class=search-query-text></span></span>
+                </div>
+                <div class=games-list>
+                    <ul id=search-results-game-cards class="list-item games game-cards game-cards-grid"></ul>
+                    <div class=abp-spacer></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,5 +1,7 @@
+using Amazon.Runtime.Internal.Util;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Hybrid;
 using origami.Application.Services;
 using origami.Helpers;
 using origami.Infrastructure.Persistence;
@@ -41,7 +43,8 @@ builder.Services.AddScoped<IAssetService>(provider =>
     var env = provider.GetRequiredService<IWebHostEnvironment>();
     var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();
     var configuration = provider.GetRequiredService<IConfiguration>();
-    return new AssetService(httpClientFactory, configuration, env.WebRootPath);
+    var cache = provider.GetRequiredService<HybridCache>();
+    return new AssetService(httpClientFactory, configuration, env.WebRootPath, cache);
 });
 builder.Services.AddScoped<IRenderService, RenderService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
