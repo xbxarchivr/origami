@@ -8,10 +8,10 @@ class Program
     {
         using var rsa = RSA.Create(2048);
 
-        File.WriteAllText("rsa.pem", rsa.ExportRSAPrivateKeyPem());
+        File.WriteAllText("rsa.pem", rsa.ExportPkcs8PrivateKeyPem());
         File.WriteAllText("rsa_pkcs1.pem", rsa.ExportRSAPrivateKeyPem());
         File.WriteAllText("rsapublic.pem", rsa.ExportRSAPublicKeyPem());
-        File.WriteAllText("rsapublic_pkcs1.pem", rsa.ExportRSAPublicKeyPem());
+        File.WriteAllText("rsapublic_pkcs1.pem", rsa.ExportSubjectPublicKeyInfoPem());
 
         using var csp = new RSACryptoServiceProvider();
         csp.ImportParameters(rsa.ExportParameters(false));
