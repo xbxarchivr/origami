@@ -36,7 +36,8 @@ namespace origami.Application.Services
                 InJobId = user.InJobId,
                 Robux = user.Robux,
                 Status = user.Status,
-                DarkMode = user.DarkMode == 1
+                DarkMode = user.DarkMode == 1,
+                LegacyUserId = user.LegacyUserId
             };
         }
 

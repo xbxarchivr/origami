@@ -48,6 +48,7 @@ builder.Services.AddScoped<IAssetService>(provider =>
 });
 builder.Services.AddScoped<IRenderService, RenderService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAssetRepository, AssetRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
 builder.Services.AddScoped<IS3Storage, S3Storage>();
 builder.Services.AddScoped<IRenderRepository, RenderRepository>();

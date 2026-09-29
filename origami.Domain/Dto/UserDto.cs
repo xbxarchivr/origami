@@ -16,5 +16,6 @@ namespace origami.Domain.Dto
         //0 offline 1 online
         public int Status { get; set; }
         public bool DarkMode { get; set; }
+        public long LegacyUserId { get; set; }
     }
 }

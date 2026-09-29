@@ -37,23 +37,23 @@ namespace origami.Infrastructure.Repositories
 
         public async Task RemoveAssetRenderAsync(long assetId)
         {
-            var render = await _db.renders
-                .FirstOrDefaultAsync(u => u.AssetId == assetId);
-
-            if (render != null)
+            var renders = await _db.renders
+                .Where(u => u.AssetId == assetId)
+                .ToListAsync();
+            if (renders.Any())
             {
-                _db.renders.Remove(render);
+                _db.renders.RemoveRange(renders);
                 await _db.SaveChangesAsync();
             }
         }
         public async Task RemoveUserRenderAsync(long userId)
         {
-            var render = await _db.renders
-                .FirstOrDefaultAsync(u => u.UserId == userId);
-
-            if (render != null)
+            var renders = await _db.renders
+                .Where(u => u.UserId == userId)
+                .ToListAsync();
+            if (renders.Any())
             {
-                _db.renders.Remove(render);
+                _db.renders.RemoveRange(renders);
                 await _db.SaveChangesAsync();
             }
         }

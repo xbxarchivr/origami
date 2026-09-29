@@ -23,5 +23,6 @@ namespace origami.Domain.Entities
         //0 offline 1 online
         public int Status { get; set; }
         public int DarkMode { get; set; }
+        public long LegacyUserId { get; set; }
     }
 }
